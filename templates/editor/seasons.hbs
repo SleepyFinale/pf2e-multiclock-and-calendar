@@ -1,0 +1,40 @@
+<section class="tab mc-editor-tab {{tab.cssClass}}" data-group="primary" data-tab="seasons">
+  <fieldset data-list="seasons">
+    <legend>{{localize "MULTICLOCK.Editor.Tabs.seasons"}}</legend>
+    {{#if seasonRows.length}}
+    <div class="mc-rows mc-rows-seasons">
+      <div class="mc-row mc-row-head">
+        <span>{{localize "MULTICLOCK.Editor.Seasons.Name"}}</span>
+        <span>{{localize "MULTICLOCK.Editor.Seasons.StartMonth"}}</span>
+        <span>{{localize "MULTICLOCK.Editor.Seasons.StartDay"}}</span>
+        <span>{{localize "MULTICLOCK.Editor.Seasons.Icon"}}</span>
+        <span></span>
+      </div>
+      {{#each seasonRows}}
+      <div class="mc-row" data-index="{{index}}">
+        <input type="text" name="calendar.seasons.{{index}}.name" value="{{name}}" aria-label="{{localize 'MULTICLOCK.Editor.Seasons.Name'}}">
+        <select name="calendar.seasons.{{index}}.month" aria-label="{{localize 'MULTICLOCK.Editor.Seasons.StartMonth'}}">
+          {{#each monthOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <input type="number" name="calendar.seasons.{{index}}.day" value="{{day}}" min="1" step="1" aria-label="{{localize 'MULTICLOCK.Editor.Seasons.StartDay'}}">
+        <span class="mc-icon-field">
+          <i class="{{#if icon}}{{icon}}{{else}}fa-regular fa-circle{{/if}}" inert></i>
+          <input type="text" name="calendar.seasons.{{index}}.icon" value="{{icon}}" placeholder="fa-solid fa-leaf" aria-label="{{localize 'MULTICLOCK.Editor.Seasons.Icon'}}">
+        </span>
+        {{> "modules/pf2e-multiclock-and-calendar/templates/editor/row-controls.hbs"}}
+      </div>
+      {{/each}}
+    </div>
+    {{else}}
+    <p class="mc-empty-note">{{localize "MULTICLOCK.Editor.Seasons.Empty"}}</p>
+    {{/if}}
+    <button type="button" class="mc-add-row" data-action="addRow"><i class="fa-solid fa-plus" inert></i> {{localize "MULTICLOCK.Editor.Seasons.Add"}}</button>
+    <p class="hint">{{localize "MULTICLOCK.Editor.Seasons.Hint"}}</p>
+    {{#if currentSeason}}
+    <div class="mc-preview-block">
+      <span class="mc-preview-label">{{localize "MULTICLOCK.Editor.Status.Now"}}</span>
+      <span>{{currentSeason}}</span>
+    </div>
+    {{/if}}
+  </fieldset>
+</section>

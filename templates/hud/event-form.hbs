@@ -1,0 +1,67 @@
+<div class="mc-event-form">
+  <div class="form-group">
+    <label for="{{formId}}-title">{{localize "MULTICLOCK.Calendar.Field.Title"}}</label>
+    <div class="form-fields">
+      <input type="text" id="{{formId}}-title" name="title" value="{{event.title}}" placeholder="{{localize "MULTICLOCK.Calendar.Untitled"}}" autofocus>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "MULTICLOCK.Calendar.Field.Date"}}</label>
+    <div class="form-fields mc-date-fields">
+      <input type="number" name="day" min="1" max="{{maxDay}}" step="1" value="{{event.day}}" aria-label="{{localize "MULTICLOCK.Calendar.Field.Day"}}" data-tooltip="MULTICLOCK.Calendar.Field.Day">
+      <select name="month" aria-label="{{localize "MULTICLOCK.Calendar.Month"}}">
+        {{#each months}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+      <input type="number" name="year" step="1" value="{{event.year}}" aria-label="{{localize "MULTICLOCK.Calendar.Year"}}" data-tooltip="MULTICLOCK.Calendar.Year">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "MULTICLOCK.Calendar.Field.Time"}}</label>
+    <div class="form-fields mc-time-fields">
+      <input type="number" name="hour" min="0" max="{{maxHour}}" step="1" value="{{event.hour}}" placeholder="--" aria-label="{{localize "MULTICLOCK.Calendar.Field.Hour"}}" data-tooltip="MULTICLOCK.Calendar.Field.Hour">
+      <span class="mc-sep">:</span>
+      <input type="number" name="minute" min="0" max="{{maxMinute}}" step="1" value="{{event.minute}}" placeholder="--" aria-label="{{localize "MULTICLOCK.Calendar.Field.Minute"}}" data-tooltip="MULTICLOCK.Calendar.Field.Minute">
+    </div>
+    <p class="hint">{{localize "MULTICLOCK.Calendar.Field.TimeHint"}}</p>
+  </div>
+
+  <div class="form-group">
+    <label for="{{formId}}-repeat">{{localize "MULTICLOCK.Calendar.Field.Repeat"}}</label>
+    <div class="form-fields">
+      <select id="{{formId}}-repeat" name="repeat">
+        {{#each repeats}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="{{formId}}-visibility">{{localize "MULTICLOCK.Calendar.Field.Visibility"}}</label>
+    <div class="form-fields">
+      <select id="{{formId}}-visibility" name="visibility">
+        {{#each visibilities}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="{{formId}}-announce">{{localize "MULTICLOCK.Calendar.Field.Announce"}}</label>
+    <div class="form-fields">
+      <input type="checkbox" id="{{formId}}-announce" name="announce"{{#if event.announce}} checked{{/if}}>
+    </div>
+    <p class="hint">{{localize "MULTICLOCK.Calendar.Field.AnnounceHint"}}</p>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "MULTICLOCK.Calendar.Field.Color"}}</label>
+    <div class="form-fields">
+      <color-picker name="color" value="{{event.color}}"></color-picker>
+    </div>
+  </div>
+
+  <div class="form-group stacked">
+    <label for="{{formId}}-description">{{localize "MULTICLOCK.Calendar.Field.Description"}}</label>
+    <textarea id="{{formId}}-description" name="description" rows="4">{{event.description}}</textarea>
+  </div>
+</div>

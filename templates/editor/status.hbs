@@ -1,0 +1,20 @@
+<div class="mc-editor-status">
+  <div class="mc-status-line">
+    <span class="mc-status-now" data-tooltip="MULTICLOCK.Editor.Status.Now">
+      <i class="fa-solid fa-clock" inert></i> {{now.date}} <strong>{{now.time}}</strong>
+    </span>
+    {{#if dirty}}<span class="mc-status-dirty"><i class="fa-solid fa-circle-dot" inert></i> {{localize "MULTICLOCK.Editor.Status.Unsaved"}}</span>{{/if}}
+  </div>
+  {{#if hasErrors}}
+  <div class="mc-callout mc-callout-error">
+    <strong><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "MULTICLOCK.Editor.Status.Errors"}}</strong>
+    <ul>{{#each errors}}<li>{{this}}</li>{{/each}}</ul>
+  </div>
+  {{/if}}
+  {{#if hasWarnings}}
+  <div class="mc-callout mc-callout-warning">
+    <strong><i class="fa-solid fa-circle-exclamation" inert></i> {{localize "MULTICLOCK.Editor.Status.Warnings"}}</strong>
+    <ul>{{#each warnings}}<li>{{this}}</li>{{/each}}</ul>
+  </div>
+  {{/if}}
+</div>

@@ -1,0 +1,157 @@
+<div class="mc-hud-body">
+  {{#unless hasCards}}
+    <div class="mc-empty">
+      <i class="fa-solid fa-hourglass-half" inert></i>
+      <p>{{emptyLabel}}</p>
+      {{#if canCreate}}
+        <button type="button" data-action="createClock">
+          <i class="fa-solid fa-plus" inert></i> {{localize "MULTICLOCK.Hud.CreateClock"}}
+        </button>
+      {{/if}}
+    </div>
+  {{/unless}}
+
+  {{#if compact}}
+    <ol class="mc-hud-cards mc-compact-list">
+      {{#each cards}}
+        <li class="mc-compact-row" data-clock-id="{{id}}" style="{{mcColor color}}">
+          <i class="{{icon}} mc-clock-icon" inert></i>
+          <span class="mc-name" data-tooltip-text="{{date}}">{{name}}</span>
+          {{#if isScene}}<i class="fa-solid fa-map-location-dot mc-marker-icon" data-tooltip="MULTICLOCK.Hud.ThisSceneHint"></i>{{/if}}
+          {{#if realtime}}<span class="mc-live" data-tooltip="MULTICLOCK.Hud.RealtimeRunning"><span class="mc-pulse"></span></span>{{/if}}
+          <span class="mc-compact-date">{{shortDate}}</span>
+          <i class="{{period.icon}} mc-period" data-tooltip-text="{{period.label}}"></i>
+          <span class="mc-compact-time">{{clockShort}}</span>
+          {{#if canCalendar}}
+            <button type="button" class="mc-icon-btn" data-action="openCalendar" data-tooltip="MULTICLOCK.Hud.OpenCalendar" aria-label="{{localize "MULTICLOCK.Hud.OpenCalendar"}}">
+              <i class="fa-solid fa-calendar-days" inert></i>
+            </button>
+          {{/if}}
+        </li>
+      {{/each}}
+    </ol>
+  {{else}}
+    <div class="mc-hud-cards">
+      {{#each cards}}
+        <section class="mc-card{{#if collapsed}} mc-collapsed{{/if}}{{#if isScene}} mc-is-scene{{/if}}" data-clock-id="{{id}}" style="{{mcColor color}}">
+          <header class="mc-card-header">
+            <button type="button" class="mc-icon-btn mc-collapse" data-action="toggleCollapse" data-tooltip-text="{{collapseLabel}}" aria-label="{{collapseLabel}}" aria-expanded="{{#if collapsed}}false{{else}}true{{/if}}">
+              <i class="fa-solid {{#if collapsed}}fa-chevron-right{{else}}fa-chevron-down{{/if}}" inert></i>
+            </button>
+            <i class="{{icon}} mc-clock-icon" inert></i>
+            <span class="mc-name" data-tooltip-text="{{name}}">{{name}}</span>
+            <span class="mc-badges">
+              {{#if realtime}}<span class="mc-live" data-tooltip="MULTICLOCK.Hud.RealtimeRunning"><span class="mc-pulse"></span></span>{{/if}}
+              {{#if isGM}}
+                {{#if isDefault}}<i class="fa-solid fa-star mc-badge" data-tooltip="MULTICLOCK.Hud.Badge.Default"></i>{{/if}}
+                {{#if linked}}<i class="fa-solid fa-link mc-badge" data-tooltip="MULTICLOCK.Hud.Badge.Linked"></i>{{/if}}
+                {{#if hidden}}<i class="fa-solid fa-eye-slash mc-badge" data-tooltip="MULTICLOCK.Hud.Badge.Hidden"></i>{{/if}}
+              {{/if}}
+            </span>
+            {{#if collapsed}}
+              <span class="mc-mini-time"><i class="{{period.icon}}" data-tooltip-text="{{period.label}}"></i> {{clockShort}}</span>
+            {{/if}}
+          </header>
+
+          {{#if collapsed}}
+            {{#if isScene}}<div class="mc-markers mc-markers-collapsed"><span class="mc-marker" data-tooltip="MULTICLOCK.Hud.ThisSceneHint"><i class="fa-solid fa-map-location-dot" inert></i> {{localize "MULTICLOCK.Hud.ThisScene"}}</span></div>{{/if}}
+          {{else}}
+            <div class="mc-card-body">
+              {{#if hasMarkers}}
+                <div class="mc-markers">
+                  {{#if isScene}}<span class="mc-marker" data-tooltip="MULTICLOCK.Hud.ThisSceneHint"><i class="fa-solid fa-map-location-dot" inert></i> {{localize "MULTICLOCK.Hud.ThisScene"}}</span>{{/if}}
+                  {{#if isCharacter}}<span class="mc-marker" data-tooltip-text="{{characterTooltip}}"><i class="fa-solid fa-user" inert></i> {{localize "MULTICLOCK.Hud.YourCharacter"}}</span>{{/if}}
+                  {{#if isSelected}}<span class="mc-marker" data-tooltip-text="{{selectedTooltip}}"><i class="fa-solid fa-crosshairs" inert></i> {{localize "MULTICLOCK.Hud.Selected"}}</span>{{/if}}
+                </div>
+              {{/if}}
+
+              <div class="mc-now">
+                <div class="mc-time-row">
+                  <i class="{{period.icon}} mc-period mc-period-{{period.key}}" data-tooltip-text="{{period.label}}" aria-label="{{period.label}}"></i>
+                  <span class="mc-time">{{clock}}</span>
+                </div>
+                <div class="mc-date{{#if intercalary}} mc-intercalary-date{{/if}}">{{date}}</div>
+                {{#if hasMeta}}
+                  <div class="mc-meta">
+                    {{#if intercalary}}<span class="mc-chip mc-intercalary" data-tooltip="MULTICLOCK.Hud.IntercalaryHint"><i class="fa-solid fa-calendar-xmark" inert></i> {{localize "MULTICLOCK.Hud.Intercalary"}}</span>{{/if}}
+                    {{#if season}}<span class="mc-chip mc-season"><i class="{{season.icon}}" inert></i> {{season.name}}</span>{{/if}}
+                    {{#each moons}}<span class="mc-moon" data-tooltip-text="{{tooltip}}" aria-label="{{tooltip}}">{{icon}}</span>{{/each}}
+                  </div>
+                {{/if}}
+                {{#if events.length}}
+                  <ul class="mc-today-events">
+                    {{#each events}}
+                      <li class="mc-today-event{{#if past}} mc-past{{/if}}"{{#if color}} style="--mc-event-color: {{color}}"{{/if}}>
+                        <span class="mc-event-time">{{time}}</span>
+                        <span class="mc-event-title">{{title}}</span>
+                        {{#if gmOnly}}<i class="fa-solid fa-eye-slash mc-badge" data-tooltip="MULTICLOCK.Hud.GMOnlyEvent"></i>{{/if}}
+                      </li>
+                    {{/each}}
+                  </ul>
+                {{/if}}
+              </div>
+
+              {{#if canAdvance}}
+                <div class="mc-controls">
+                  <div class="mc-steps">
+                    {{#each steps}}
+                      <button type="button" data-action="step" data-unit="{{unit}}" data-amount="{{amount}}"><span class="mc-sign" aria-hidden="true"></span>{{label}}</button>
+                    {{/each}}
+                  </div>
+                  <div class="mc-anchors">
+                    {{#each anchors}}
+                      <button type="button" data-action="timeOfDay" data-anchor="{{anchor}}"
+                              data-tooltip-text="{{tooltipAdvance}}" data-tooltip-advance="{{tooltipAdvance}}" data-tooltip-retract="{{tooltipRetract}}"
+                              aria-label="{{tooltipAdvance}}">
+                        <span class="mc-sign" aria-hidden="true"></span><i class="{{icon}}" inert></i>
+                      </button>
+                    {{/each}}
+                  </div>
+                  <div class="mc-custom">
+                    <input type="number" min="0" step="any" data-mc-field="amount" value="{{customAmount}}"
+                           placeholder="{{localize "MULTICLOCK.Hud.Amount"}}" aria-label="{{localize "MULTICLOCK.Hud.Amount"}}">
+                    <select data-mc-field="unit" aria-label="{{localize "MULTICLOCK.Hud.Unit"}}">
+                      {{#each units}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}
+                    </select>
+                    <button type="button" class="mc-icon-btn" data-action="customAdvance" data-direction="-1" data-tooltip="MULTICLOCK.Hud.Rewind" aria-label="{{localize "MULTICLOCK.Hud.Rewind"}}">
+                      <i class="fa-solid fa-backward" inert></i>
+                    </button>
+                    <button type="button" class="mc-icon-btn" data-action="customAdvance" data-direction="1" data-tooltip="MULTICLOCK.Hud.Advance" aria-label="{{localize "MULTICLOCK.Hud.Advance"}}">
+                      <i class="fa-solid fa-forward" inert></i>
+                    </button>
+                  </div>
+                </div>
+              {{/if}}
+
+              <footer class="mc-card-footer">
+                {{#if canCalendar}}
+                  <button type="button" class="mc-icon-btn" data-action="openCalendar" data-tooltip="MULTICLOCK.Hud.OpenCalendar" aria-label="{{localize "MULTICLOCK.Hud.OpenCalendar"}}">
+                    <i class="fa-solid fa-calendar-days" inert></i>
+                  </button>
+                {{/if}}
+                {{#if canSetDate}}
+                  <button type="button" class="mc-icon-btn" data-action="setDate" data-tooltip="MULTICLOCK.Hud.SetDate" aria-label="{{localize "MULTICLOCK.Hud.SetDate"}}">
+                    <i class="fa-solid fa-calendar-pen" inert></i>
+                  </button>
+                {{/if}}
+                {{#if canEdit}}
+                  <button type="button" class="mc-icon-btn" data-action="editClock" data-tooltip="MULTICLOCK.Hud.EditClock" aria-label="{{localize "MULTICLOCK.Hud.EditClock"}}">
+                    <i class="fa-solid fa-pen-to-square" inert></i>
+                  </button>
+                {{/if}}
+                {{#if isGM}}
+                  <button type="button" class="mc-icon-btn{{#if realtime}} mc-active{{/if}}" data-action="toggleRealtime" data-tooltip-text="{{realtimeLabel}}" aria-label="{{realtimeLabel}}" aria-pressed="{{#if realtime}}true{{else}}false{{/if}}">
+                    <i class="fa-solid {{#if realtime}}fa-pause{{else}}fa-play{{/if}}" inert></i>
+                  </button>
+                {{/if}}
+                {{#if canAdvance}}
+                  <i class="fa-solid fa-circle-info mc-hint-icon" data-tooltip="MULTICLOCK.Hud.StepHint"></i>
+                {{/if}}
+              </footer>
+            </div>
+          {{/if}}
+        </section>
+      {{/each}}
+    </div>
+  {{/if}}
+</div>

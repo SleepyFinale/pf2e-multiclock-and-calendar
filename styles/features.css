@@ -1,0 +1,244 @@
+/* PF2e Multi-Clock & Calendars — features: chat cards, chat stamps, enrichers.
+   Every selector is scoped under an .mc-* class. Clock accent: --mc-color (inline). */
+
+/* ---------- Shared chat card ---------- */
+
+.mc-chat-card {
+  --mc-accent: var(--mc-color, var(--color-border-highlight, #c9593f));
+  border-left: 3px solid var(--mc-accent);
+  border-radius: 3px;
+  padding: 0.25rem 0.5rem 0.35rem;
+  background: color-mix(in srgb, var(--mc-accent) 8%, transparent);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-13, 0.8125rem);
+  line-height: 1.35;
+}
+
+.mc-chat-card p {
+  margin: 0.15rem 0;
+}
+
+.mc-chat-card .mc-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.2rem;
+  padding: 0 0 0.2rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--mc-accent) 35%, transparent);
+}
+
+.mc-chat-card .mc-card-header > i:first-child {
+  color: var(--mc-accent);
+}
+
+.mc-chat-card .mc-card-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  font-size: var(--font-size-14, 0.875rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mc-chat-card .mc-card-gm {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-11, 0.6875rem);
+}
+
+.mc-chat-card .mc-card-headline {
+  font-weight: 600;
+}
+
+.mc-chat-card .mc-card-headline i {
+  color: var(--mc-accent);
+  margin-right: 0.15rem;
+}
+
+.mc-chat-card .mc-card-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.5rem;
+}
+
+.mc-chat-card .mc-card-date {
+  flex: 1 1 auto;
+}
+
+.mc-chat-card .mc-card-time {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.mc-chat-card .mc-card-lines {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+}
+
+.mc-chat-card .mc-card-lines li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.1rem 0;
+  font-style: italic;
+}
+
+.mc-chat-card .mc-card-lines li i {
+  width: 1rem;
+  text-align: center;
+  color: var(--mc-accent);
+  font-style: normal;
+}
+
+.mc-chat-card .mc-card-description {
+  margin-top: 0.25rem;
+}
+
+.mc-chat-card .mc-card-description > :first-child {
+  margin-top: 0;
+}
+
+.mc-chat-card .mc-card-description > :last-child {
+  margin-bottom: 0;
+}
+
+.mc-chat-card .mc-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.3rem;
+  font-size: var(--font-size-11, 0.6875rem);
+  color: var(--color-text-secondary);
+}
+
+.mc-chat-card .mc-card-error {
+  color: var(--color-level-error, #c0392b);
+}
+
+.mc-chat-card .mc-card-hint {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-11, 0.6875rem);
+}
+
+/* Shared color dot */
+.mc-chat-card .mc-dot,
+.mc-chat-stamp .mc-dot {
+  display: inline-block;
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--mc-color, var(--color-text-secondary));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-text-primary) 25%, transparent);
+}
+
+/* ---------- Command output ---------- */
+
+.mc-chat-card.mc-command-card {
+  --mc-accent: var(--mc-color, var(--color-border, #7a7971));
+}
+
+.mc-chat-card .mc-card-clocks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mc-chat-card .mc-card-clocks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.2rem 0;
+}
+
+.mc-chat-card .mc-card-clocks li + li {
+  border-top: 1px dashed var(--color-border, #7a7971);
+}
+
+.mc-chat-card .mc-card-clocks .mc-dot {
+  margin-top: 0.3rem;
+}
+
+.mc-chat-card .mc-card-clock {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.mc-chat-card .mc-card-clock strong {
+  flex: 1 0 100%;
+}
+
+.mc-chat-card .mc-card-help {
+  margin: 0.2rem 0;
+}
+
+.mc-chat-card .mc-card-help dt {
+  margin-top: 0.25rem;
+}
+
+.mc-chat-card .mc-card-help dd {
+  margin: 0 0 0 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.mc-chat-card .mc-card-help code {
+  font-size: var(--font-size-12, 0.75rem);
+  white-space: normal;
+}
+
+/* ---------- Chat timestamps ---------- */
+
+.mc-chat-stamp {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.1rem 0 0.15rem;
+  font-size: var(--font-size-11, 0.6875rem);
+  line-height: 1.2;
+  color: var(--color-text-secondary);
+  cursor: default;
+}
+
+.mc-chat-stamp .mc-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+}
+
+.mc-chat-stamp .mc-chat-stamp-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Enrichers ---------- */
+
+.mc-enricher {
+  display: inline;
+  padding: 0 0.25em;
+  border-radius: 3px;
+  border-bottom: 1px dotted var(--mc-color, var(--color-text-secondary));
+  background: color-mix(in srgb, var(--mc-color, var(--color-text-secondary)) 12%, transparent);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  cursor: help;
+}
+
+.mc-enricher.mc-enricher-hidden {
+  font-style: italic;
+  color: var(--color-text-secondary);
+  cursor: default;
+}
+
+.mc-enricher.mc-enricher-broken {
+  color: var(--color-level-error, #c0392b);
+  border-bottom-color: currentColor;
+  background: none;
+  cursor: default;
+}

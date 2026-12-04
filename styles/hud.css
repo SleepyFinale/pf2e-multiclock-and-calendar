@@ -1,0 +1,1112 @@
+/* ------------------------------------------------------------------ */
+/*  PF2e Multi-Clock & Calendars — HUD, Set Date, Calendar view        */
+/* ------------------------------------------------------------------ */
+
+/* ---------- Shared bits (scoped to this area's windows) ---------- */
+
+.multiclock.mc-hud,
+.multiclock.mc-set-date,
+.multiclock.mc-calendar,
+.multiclock.mc-event-dialog {
+  --mc-color: #888;
+  --mc-border: var(--color-border, rgba(127, 127, 127, 0.4));
+  --mc-soft-bg: var(--color-bg-option, rgba(127, 127, 127, 0.08));
+  --mc-muted: var(--color-text-secondary, rgba(127, 127, 127, 0.95));
+  --mc-accent-bg: color-mix(in srgb, var(--mc-color) 16%, transparent);
+  --mc-accent-border: color-mix(in srgb, var(--mc-color) 55%, transparent);
+}
+
+.multiclock.mc-hud .mc-icon-btn,
+.multiclock.mc-set-date .mc-icon-btn,
+.multiclock.mc-calendar .mc-icon-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  font-size: var(--font-size-12, 0.75rem);
+}
+
+.multiclock.mc-hud .mc-icon-btn i,
+.multiclock.mc-set-date .mc-icon-btn i,
+.multiclock.mc-calendar .mc-icon-btn i {
+  margin: 0;
+}
+
+.multiclock.mc-hud .mc-clock-icon,
+.multiclock.mc-set-date .mc-clock-icon,
+.multiclock.mc-calendar .mc-clock-icon {
+  color: var(--mc-color);
+}
+
+.multiclock.mc-hud .mc-moon,
+.multiclock.mc-calendar .mc-moon {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  line-height: 1;
+  cursor: help;
+}
+
+.multiclock.mc-set-date .mc-warning,
+.multiclock.mc-calendar .mc-warning {
+  margin: 0.5rem 0;
+  color: var(--color-level-warning, #c58b00);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Clock HUD                                                          */
+/* ------------------------------------------------------------------ */
+
+.multiclock.mc-hud {
+  min-width: 240px;
+}
+
+.multiclock.mc-hud .window-content {
+  padding: 0.5rem;
+  overflow: hidden;
+}
+
+.multiclock.mc-hud .mc-hud-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.multiclock.mc-hud .mc-hud-cards {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+/* ---------- Empty state ---------- */
+
+.multiclock.mc-hud .mc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0.5rem;
+  text-align: center;
+  color: var(--mc-muted);
+}
+
+.multiclock.mc-hud .mc-empty > i {
+  font-size: 1.75rem;
+  opacity: 0.6;
+}
+
+.multiclock.mc-hud .mc-empty p {
+  margin: 0;
+}
+
+.multiclock.mc-hud .mc-empty button {
+  width: auto;
+  padding: 0 1rem;
+}
+
+/* ---------- Card ---------- */
+
+.multiclock.mc-hud .mc-card {
+  flex: 0 0 auto;
+  border: 1px solid var(--mc-border);
+  border-left: 4px solid var(--mc-color);
+  border-radius: 6px;
+  background: var(--mc-soft-bg);
+  overflow: hidden;
+}
+
+.multiclock.mc-hud .mc-card.mc-is-scene {
+  box-shadow: 0 0 0 1px var(--mc-accent-border), 0 0 6px color-mix(in srgb, var(--mc-color) 35%, transparent);
+}
+
+.multiclock.mc-hud .mc-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.5rem 0.25rem 0.25rem;
+  background: linear-gradient(90deg, var(--mc-accent-bg), transparent 80%);
+}
+
+.multiclock.mc-hud .mc-collapse {
+  width: 1.375rem;
+  min-width: 1.375rem;
+  height: 1.375rem;
+  border: none;
+  background: none;
+  box-shadow: none;
+  color: var(--mc-muted);
+}
+
+.multiclock.mc-hud .mc-collapse:hover,
+.multiclock.mc-hud .mc-collapse:focus-visible {
+  color: var(--color-text-primary, inherit);
+}
+
+.multiclock.mc-hud .mc-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: bold;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.multiclock.mc-hud .mc-badges {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.multiclock.mc-hud .mc-badge {
+  font-size: var(--font-size-11, 0.6875rem);
+  color: var(--mc-muted);
+  cursor: help;
+}
+
+.multiclock.mc-hud .mc-badge.fa-star {
+  color: var(--color-warm-2, #d4a017);
+}
+
+.multiclock.mc-hud .mc-mini-time {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-13, 0.8125rem);
+  white-space: nowrap;
+}
+
+.multiclock.mc-hud .mc-mini-time i {
+  margin-right: 0.125rem;
+  color: var(--mc-muted);
+}
+
+/* ---------- Real-time indicator ---------- */
+
+.multiclock.mc-hud .mc-live {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.75rem;
+  height: 0.75rem;
+  cursor: help;
+}
+
+.multiclock.mc-hud .mc-pulse {
+  display: block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-level-success, #2e9e4f);
+  animation: mc-hud-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes mc-hud-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-level-success, #2e9e4f) 70%, transparent); opacity: 1; }
+  70% { box-shadow: 0 0 0 0.375rem transparent; opacity: 0.7; }
+  100% { box-shadow: 0 0 0 0 transparent; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .multiclock.mc-hud .mc-pulse {
+    animation: none;
+  }
+}
+
+/* ---------- Card body ---------- */
+
+.multiclock.mc-hud .mc-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.25rem 0.5rem 0.375rem;
+}
+
+.multiclock.mc-hud .mc-markers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.multiclock.mc-hud .mc-markers-collapsed {
+  padding: 0 0.5rem 0.375rem 2rem;
+}
+
+.multiclock.mc-hud .mc-marker,
+.multiclock.mc-hud .mc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.0625rem 0.4375rem;
+  border: 1px solid var(--mc-accent-border);
+  border-radius: 999px;
+  background: var(--mc-accent-bg);
+  font-size: var(--font-size-11, 0.6875rem);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.multiclock.mc-hud .mc-chip {
+  border-color: var(--mc-border);
+  background: transparent;
+}
+
+.multiclock.mc-hud .mc-now {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.multiclock.mc-hud .mc-time-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.multiclock.mc-hud .mc-time {
+  font-size: var(--font-size-28, 1.75rem);
+  font-weight: bold;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.multiclock.mc-hud .mc-period {
+  font-size: 1.25rem;
+  cursor: help;
+}
+
+.multiclock.mc-hud .mc-period-night { color: #7f8fd6; }
+.multiclock.mc-hud .mc-period-dawn { color: #e0894a; }
+.multiclock.mc-hud .mc-period-morning { color: #e2b100; }
+.multiclock.mc-hud .mc-period-noon { color: #f0a800; }
+.multiclock.mc-hud .mc-period-afternoon { color: #e09c1a; }
+.multiclock.mc-hud .mc-period-dusk { color: #c8603a; }
+
+.multiclock.mc-hud .mc-date {
+  font-size: var(--font-size-13, 0.8125rem);
+  line-height: 1.3;
+}
+
+.multiclock.mc-hud .mc-intercalary-date {
+  font-style: italic;
+}
+
+.multiclock.mc-hud .mc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.375rem;
+  margin-top: 0.125rem;
+}
+
+.multiclock.mc-hud .mc-meta .mc-moon {
+  font-size: 1rem;
+}
+
+.multiclock.mc-hud .mc-today-events {
+  margin: 0.125rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.multiclock.mc-hud .mc-today-event {
+  --mc-event-color: var(--mc-color);
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding-left: 0.375rem;
+  border-left: 3px solid var(--mc-event-color);
+  font-size: var(--font-size-12, 0.75rem);
+}
+
+.multiclock.mc-hud .mc-today-event.mc-past {
+  opacity: 0.55;
+}
+
+.multiclock.mc-hud .mc-event-time {
+  flex: 0 0 auto;
+  color: var(--mc-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.multiclock.mc-hud .mc-event-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Controls ---------- */
+
+.multiclock.mc-hud .mc-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 0.375rem;
+  border-top: 1px solid var(--mc-border);
+}
+
+.multiclock.mc-hud .mc-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr));
+  gap: 0.25rem;
+}
+
+.multiclock.mc-hud .mc-anchors {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
+}
+
+.multiclock.mc-hud .mc-steps button,
+.multiclock.mc-hud .mc-anchors button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  height: 1.75rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0.25rem;
+  font-size: var(--font-size-12, 0.75rem);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.multiclock.mc-hud .mc-anchors button i {
+  margin: 0;
+}
+
+.multiclock.mc-hud .mc-sign {
+  display: inline-block;
+  min-width: 0.6em;
+  font-weight: bold;
+  text-align: center;
+}
+
+.multiclock.mc-hud .mc-sign::before {
+  content: "+";
+}
+
+.multiclock.mc-hud.mc-retract .mc-sign::before {
+  content: "\2212";
+}
+
+.multiclock.mc-hud.mc-retract .mc-steps button,
+.multiclock.mc-hud.mc-retract .mc-anchors button {
+  border-color: color-mix(in srgb, var(--color-level-error, #c0392b) 55%, transparent);
+}
+
+.multiclock.mc-hud .mc-custom {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.multiclock.mc-hud .mc-custom input[type="number"] {
+  flex: 1 1 3.5rem;
+  min-width: 3rem;
+  height: 1.75rem;
+}
+
+.multiclock.mc-hud .mc-custom select {
+  flex: 1 1 5rem;
+  min-width: 4.5rem;
+  height: 1.75rem;
+}
+
+/* ---------- Footer ---------- */
+
+.multiclock.mc-hud .mc-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-top: 0.25rem;
+}
+
+.multiclock.mc-hud .mc-card-footer .mc-active {
+  border-color: var(--color-level-success, #2e9e4f);
+  color: var(--color-level-success, #2e9e4f);
+}
+
+.multiclock.mc-hud .mc-hint-icon {
+  margin-left: auto;
+  color: var(--mc-muted);
+  cursor: help;
+}
+
+/* ---------- Collapsed / compact ---------- */
+
+.multiclock.mc-hud .mc-card.mc-collapsed .mc-card-header {
+  background: none;
+}
+
+.multiclock.mc-hud .mc-compact-list {
+  gap: 0.25rem;
+}
+
+.multiclock.mc-hud .mc-compact-row {
+  --mc-color: #888;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 1.875rem;
+  margin: 0;
+  padding: 0.125rem 0.25rem 0.125rem 0.5rem;
+  border: 1px solid var(--mc-border);
+  border-left: 4px solid var(--mc-color);
+  border-radius: 4px;
+  background: var(--mc-soft-bg);
+  font-size: var(--font-size-12, 0.75rem);
+}
+
+.multiclock.mc-hud .mc-compact-row .mc-name {
+  flex: 1 1 4rem;
+}
+
+.multiclock.mc-hud .mc-compact-date {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--mc-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.multiclock.mc-hud .mc-compact-time {
+  flex: 0 0 auto;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.multiclock.mc-hud .mc-compact-row .mc-period {
+  font-size: 0.875rem;
+}
+
+.multiclock.mc-hud .mc-marker-icon {
+  color: var(--mc-color);
+  cursor: help;
+}
+
+.multiclock.mc-hud .mc-compact-row .mc-icon-btn {
+  width: 1.5rem;
+  min-width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Set Date dialog                                                    */
+/* ------------------------------------------------------------------ */
+
+.multiclock.mc-set-date .mc-dialog-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+  padding: 0.375rem 0.5rem;
+  border-left: 4px solid var(--mc-color);
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--mc-accent-bg), transparent 85%);
+  font-weight: bold;
+}
+
+.multiclock.mc-set-date .mc-now-value {
+  flex: 1 1 auto;
+  font-size: var(--font-size-13, 0.8125rem);
+}
+
+.multiclock.mc-set-date .mc-era {
+  flex: 0 0 auto;
+  color: var(--mc-muted);
+}
+
+.multiclock.mc-set-date .mc-time-fields {
+  align-items: center;
+}
+
+.multiclock.mc-set-date .mc-time-fields input {
+  flex: 1 1 0;
+  min-width: 3rem;
+  text-align: center;
+}
+
+.multiclock.mc-set-date .mc-sep {
+  flex: 0 0 auto;
+  font-weight: bold;
+}
+
+.multiclock.mc-set-date .mc-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--mc-border);
+  border-radius: 6px;
+  background: var(--mc-soft-bg);
+}
+
+.multiclock.mc-set-date .mc-preview > i {
+  color: var(--mc-muted);
+}
+
+.multiclock.mc-set-date .mc-preview-date {
+  font-weight: bold;
+}
+
+.multiclock.mc-set-date .mc-preview-diff {
+  font-size: var(--font-size-12, 0.75rem);
+  color: var(--mc-muted);
+}
+
+.multiclock.mc-set-date .mc-preview-diff[data-direction="later"] {
+  color: var(--color-level-success, #2e9e4f);
+}
+
+.multiclock.mc-set-date .mc-preview-diff[data-direction="earlier"] {
+  color: var(--color-level-warning, #c58b00);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Calendar view                                                      */
+/* ------------------------------------------------------------------ */
+
+.multiclock.mc-calendar {
+  min-width: 360px;
+}
+
+.multiclock.mc-calendar .window-content {
+  padding: 0;
+  overflow: hidden;
+}
+
+.multiclock.mc-calendar .mc-cal-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.multiclock.mc-calendar .mc-cal-body > .mc-warning {
+  padding: 0 0.75rem;
+}
+
+.multiclock.mc-calendar .mc-cal-header {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--mc-border);
+  border-top: 3px solid var(--mc-color);
+  background: linear-gradient(180deg, var(--mc-accent-bg), transparent);
+}
+
+.multiclock.mc-calendar .mc-cal-clock {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.multiclock.mc-calendar .mc-cal-clock .mc-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: bold;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.multiclock.mc-calendar .mc-cal-now {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--font-size-12, 0.75rem);
+  color: var(--mc-muted);
+  text-align: right;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.multiclock.mc-calendar .mc-cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.multiclock.mc-calendar .mc-cal-title {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.multiclock.mc-calendar .mc-cal-title select {
+  flex: 0 1 12rem;
+  min-width: 6rem;
+  height: 1.75rem;
+  font-weight: bold;
+}
+
+.multiclock.mc-calendar .mc-cal-title input[type="number"] {
+  flex: 0 0 5rem;
+  width: 5rem;
+  height: 1.75rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+.multiclock.mc-calendar .mc-era {
+  flex: 0 0 auto;
+  color: var(--mc-muted);
+  font-size: var(--font-size-12, 0.75rem);
+}
+
+.multiclock.mc-calendar .mc-today-btn {
+  flex: 0 0 auto;
+  width: auto;
+  height: 1.75rem;
+  margin: 0 0 0 0.25rem;
+  padding: 0 0.5rem;
+  font-size: var(--font-size-12, 0.75rem);
+  white-space: nowrap;
+}
+
+.multiclock.mc-calendar .mc-today-btn.mc-active {
+  border-color: var(--mc-accent-border);
+}
+
+.multiclock.mc-calendar .mc-cal-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem 0.75rem;
+}
+
+.multiclock.mc-calendar .mc-empty-note {
+  margin: 0.25rem 0;
+  color: var(--mc-muted);
+  font-size: var(--font-size-12, 0.75rem);
+  font-style: italic;
+}
+
+/* ---------- Month grid ---------- */
+
+.multiclock.mc-calendar .mc-cal-grid {
+  --mc-cols: 7;
+  display: grid;
+  grid-template-columns: repeat(var(--mc-cols), minmax(0, 1fr));
+  gap: 2px;
+}
+
+.multiclock.mc-calendar .mc-cal-weekday {
+  padding: 0.125rem 0;
+  overflow: hidden;
+  font-size: var(--font-size-11, 0.6875rem);
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mc-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.multiclock.mc-calendar .mc-cal-weekday.mc-rest {
+  color: color-mix(in srgb, var(--mc-color) 70%, var(--mc-muted));
+}
+
+.multiclock.mc-calendar .mc-cal-blank {
+  min-height: 3.75rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--mc-soft-bg) 40%, transparent);
+}
+
+.multiclock.mc-calendar .mc-cal-day {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+  min-height: 3.75rem;
+  padding: 0.1875rem 0.25rem;
+  border: 1px solid var(--mc-border);
+  border-radius: 4px;
+  background: var(--mc-soft-bg);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.multiclock.mc-calendar .mc-cal-day:hover,
+.multiclock.mc-calendar .mc-cal-day:focus-visible {
+  border-color: var(--mc-accent-border);
+  outline: none;
+}
+
+.multiclock.mc-calendar .mc-cal-day.mc-rest {
+  background: color-mix(in srgb, var(--mc-color) 7%, var(--mc-soft-bg));
+}
+
+.multiclock.mc-calendar .mc-cal-day.mc-past .mc-day-num {
+  opacity: 0.6;
+}
+
+.multiclock.mc-calendar .mc-cal-day.mc-today {
+  border: 2px solid var(--mc-color);
+  background: var(--mc-accent-bg);
+}
+
+.multiclock.mc-calendar .mc-cal-day.mc-today .mc-day-num {
+  opacity: 1;
+  color: var(--mc-color);
+}
+
+.multiclock.mc-calendar .mc-cal-day.mc-selected {
+  box-shadow: inset 0 0 0 2px var(--mc-accent-border);
+}
+
+.multiclock.mc-calendar .mc-day-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.125rem;
+}
+
+.multiclock.mc-calendar .mc-day-num {
+  font-weight: bold;
+  font-size: var(--font-size-13, 0.8125rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.multiclock.mc-calendar .mc-cal-day .mc-moon {
+  font-size: 0.8125rem;
+}
+
+.multiclock.mc-calendar .mc-day-events {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.multiclock.mc-calendar .mc-event-chip {
+  --mc-event-color: var(--mc-color);
+  display: block;
+  min-width: 0;
+  padding: 0 0.25rem;
+  overflow: hidden;
+  border-left: 3px solid var(--mc-event-color);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--mc-event-color) 18%, transparent);
+  font-size: var(--font-size-10, 0.625rem);
+  line-height: 1.5;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.multiclock.mc-calendar .mc-event-chip.mc-gm-only {
+  border-left-style: dashed;
+}
+
+.multiclock.mc-calendar .mc-event-chip.mc-editable {
+  cursor: pointer;
+}
+
+.multiclock.mc-calendar .mc-event-chip.mc-editable:hover {
+  background: color-mix(in srgb, var(--mc-event-color) 32%, transparent);
+}
+
+.multiclock.mc-calendar .mc-more {
+  font-size: var(--font-size-10, 0.625rem);
+  color: var(--mc-muted);
+}
+
+/* ---------- Intercalary month (day list) ---------- */
+
+.multiclock.mc-calendar .mc-cal-intercalary .hint {
+  margin: 0 0 0.375rem;
+}
+
+.multiclock.mc-calendar .mc-cal-daylist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.multiclock.mc-calendar .mc-cal-listday {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--mc-border);
+  border-radius: 4px;
+  background: var(--mc-soft-bg);
+  cursor: pointer;
+}
+
+.multiclock.mc-calendar .mc-cal-listday:hover,
+.multiclock.mc-calendar .mc-cal-listday:focus-visible {
+  border-color: var(--mc-accent-border);
+  outline: none;
+}
+
+.multiclock.mc-calendar .mc-cal-listday.mc-today {
+  border: 2px solid var(--mc-color);
+  background: var(--mc-accent-bg);
+}
+
+.multiclock.mc-calendar .mc-cal-listday.mc-selected {
+  box-shadow: inset 0 0 0 2px var(--mc-accent-border);
+}
+
+.multiclock.mc-calendar .mc-cal-listday .mc-day-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--font-size-12, 0.75rem);
+}
+
+.multiclock.mc-calendar .mc-cal-listday .mc-day-events {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+/* ---------- Selected day ---------- */
+
+.multiclock.mc-calendar .mc-cal-selected {
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--mc-accent-border);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--mc-color) 6%, transparent);
+}
+
+.multiclock.mc-calendar .mc-cal-selected > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem;
+}
+
+.multiclock.mc-calendar .mc-cal-selected h3 {
+  flex: 1 1 12rem;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  border: none;
+  font-size: var(--font-size-14, 0.875rem);
+}
+
+.multiclock.mc-calendar .mc-today-icon {
+  color: var(--mc-color);
+}
+
+.multiclock.mc-calendar .mc-cal-day-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.multiclock.mc-calendar .mc-cal-day-actions button {
+  width: auto;
+  height: 1.75rem;
+  margin: 0;
+  padding: 0 0.5rem;
+  font-size: var(--font-size-12, 0.75rem);
+  white-space: nowrap;
+}
+
+/* ---------- Event lists ---------- */
+
+.multiclock.mc-calendar .mc-cal-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.75rem;
+}
+
+.multiclock.mc-calendar .mc-cal-lists h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0 0 0.25rem;
+  padding-bottom: 0.125rem;
+  border-bottom: 1px solid var(--mc-border);
+  font-size: var(--font-size-13, 0.8125rem);
+  font-weight: bold;
+}
+
+.multiclock.mc-calendar .mc-event-list {
+  margin: 0.375rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.multiclock.mc-calendar .mc-event-row {
+  --mc-event-color: var(--mc-color);
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 1.625rem;
+  margin: 0;
+  padding: 0.125rem 0.25rem 0.125rem 0.5rem;
+  border-left: 3px solid var(--mc-event-color);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--mc-event-color) 8%, transparent);
+  font-size: var(--font-size-12, 0.75rem);
+}
+
+.multiclock.mc-calendar .mc-event-row.mc-gm-only {
+  border-left-style: dashed;
+}
+
+.multiclock.mc-calendar .mc-event-row.mc-past {
+  opacity: 0.6;
+}
+
+.multiclock.mc-calendar .mc-event-detail {
+  align-items: flex-start;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.multiclock.mc-calendar .mc-event-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.multiclock.mc-calendar .mc-event-desc {
+  margin: 0.125rem 0 0;
+  color: var(--mc-muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.multiclock.mc-calendar .mc-event-date,
+.multiclock.mc-calendar .mc-event-time,
+.multiclock.mc-calendar .mc-event-when {
+  flex: 0 0 auto;
+  color: var(--mc-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.multiclock.mc-calendar .mc-event-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: bold;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.multiclock.mc-calendar .mc-event-detail .mc-event-title {
+  display: block;
+  white-space: normal;
+}
+
+.multiclock.mc-calendar .mc-event-flag {
+  flex: 0 0 auto;
+  color: var(--mc-muted);
+  font-size: var(--font-size-11, 0.6875rem);
+}
+
+.multiclock.mc-calendar .mc-event-controls {
+  flex: 0 0 auto;
+  display: inline-flex;
+  gap: 0.125rem;
+}
+
+.multiclock.mc-calendar .mc-event-controls .mc-icon-btn {
+  width: 1.5rem;
+  min-width: 1.5rem;
+  height: 1.5rem;
+}
+
+.multiclock.mc-calendar .mc-event-goto {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.multiclock.mc-calendar .mc-event-goto:hover .mc-event-title {
+  text-decoration: underline;
+}
+
+.multiclock.mc-calendar .mc-event-goto .mc-event-when {
+  font-size: var(--font-size-11, 0.6875rem);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Event dialog                                                       */
+/* ------------------------------------------------------------------ */
+
+.multiclock.mc-event-dialog .mc-event-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.multiclock.mc-event-dialog .mc-date-fields input[name="day"] {
+  flex: 0 0 4rem;
+  width: 4rem;
+  text-align: center;
+}
+
+.multiclock.mc-event-dialog .mc-date-fields select {
+  flex: 1 1 auto;
+}
+
+.multiclock.mc-event-dialog .mc-date-fields input[name="year"] {
+  flex: 0 0 5.5rem;
+  width: 5.5rem;
+  text-align: center;
+}
+
+.multiclock.mc-event-dialog .mc-time-fields {
+  align-items: center;
+}
+
+.multiclock.mc-event-dialog .mc-time-fields input {
+  flex: 0 0 4rem;
+  width: 4rem;
+  text-align: center;
+}
+
+.multiclock.mc-event-dialog .mc-sep {
+  flex: 0 0 auto;
+  font-weight: bold;
+}
+
+.multiclock.mc-event-dialog textarea {
+  min-height: 5rem;
+  resize: vertical;
+}

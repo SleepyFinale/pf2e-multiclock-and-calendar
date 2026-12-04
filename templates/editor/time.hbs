@@ -1,0 +1,70 @@
+<section class="tab mc-editor-tab {{tab.cssClass}}" data-group="primary" data-tab="time">
+  <fieldset>
+    <legend>{{localize "MULTICLOCK.Editor.Time.Units"}}</legend>
+    <div class="mc-grid mc-grid-4">
+      <label>{{localize "MULTICLOCK.Editor.Field.HoursPerDay"}}<input type="number" name="calendar.time.hoursPerDay" value="{{cal.time.hoursPerDay}}" min="1" step="1"></label>
+      <label>{{localize "MULTICLOCK.Editor.Field.MinutesPerHour"}}<input type="number" name="calendar.time.minutesPerHour" value="{{cal.time.minutesPerHour}}" min="1" step="1"></label>
+      <label>{{localize "MULTICLOCK.Editor.Field.SecondsPerMinute"}}<input type="number" name="calendar.time.secondsPerMinute" value="{{cal.time.secondsPerMinute}}" min="1" step="1"></label>
+      <label>{{localize "MULTICLOCK.Editor.Field.SecondsPerRound"}}<input type="number" name="calendar.time.secondsPerRound" value="{{cal.time.secondsPerRound}}" min="0" step="1"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "MULTICLOCK.Editor.Time.Daylight"}}</legend>
+    <div class="mc-grid mc-grid-3">
+      <label>{{localize "MULTICLOCK.Editor.Time.Dawn"}}<input type="number" name="calendar.daylight.dawn" value="{{daylight.dawn}}" min="0" step="any" placeholder="{{daylight.autoDawn}}"></label>
+      <label>{{localize "MULTICLOCK.Editor.Time.Dusk"}}<input type="number" name="calendar.daylight.dusk" value="{{daylight.dusk}}" min="0" step="any" placeholder="{{daylight.autoDusk}}"></label>
+      <label>{{localize "MULTICLOCK.Editor.Time.Twilight"}}<input type="number" name="calendar.daylight.twilight" value="{{daylight.twilight}}" min="0" step="any" placeholder="{{daylight.autoTwilight}}"></label>
+    </div>
+    <p class="hint">{{localize "MULTICLOCK.Editor.Time.AutoHint"}} {{localize "MULTICLOCK.Editor.Time.TwilightHint"}}</p>
+
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.Time.Variation"}}</label>
+      <div class="form-fields">
+        <input type="range" name="calendar.daylight.variation" value="{{daylight.variation}}" min="0" max="0.9" step="0.05">
+        <output class="mc-range-value" data-variation-output>{{daylight.variationLabel}}</output>
+      </div>
+      <p class="hint">{{localize "MULTICLOCK.Editor.Time.VariationHint"}}</p>
+    </div>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.Time.PeakMonth"}}</label>
+      <div class="form-fields">
+        <select name="calendar.daylight.peakMonth">
+          {{#each daylight.monthOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <input type="number" class="mc-narrow" name="calendar.daylight.peakDay" value="{{daylight.peakDay}}" min="1" step="1" aria-label="{{localize 'MULTICLOCK.Editor.Time.Day'}}">
+      </div>
+      <p class="hint">{{localize "MULTICLOCK.Editor.Time.PeakHint"}}</p>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "MULTICLOCK.Editor.Time.Preview"}}</legend>
+    <table class="mc-table mc-daylight-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>{{localize "MULTICLOCK.Editor.Time.Date"}}</th>
+          <th>{{localize "MULTICLOCK.Editor.Time.Midnight"}}</th>
+          <th>{{localize "MULTICLOCK.Editor.Time.Dawn"}}</th>
+          <th>{{localize "MULTICLOCK.Editor.Time.Noon"}}</th>
+          <th>{{localize "MULTICLOCK.Editor.Time.Dusk"}}</th>
+          <th>{{localize "MULTICLOCK.Editor.Time.Length"}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each daylightRows}}
+        <tr>
+          <th scope="row">{{label}}</th>
+          <td>{{date}}</td>
+          <td class="mc-num">{{midnight}}</td>
+          <td class="mc-num">{{dawn}}</td>
+          <td class="mc-num">{{noon}}</td>
+          <td class="mc-num">{{dusk}}</td>
+          <td>{{length}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </fieldset>
+</section>

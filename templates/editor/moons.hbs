@@ -1,0 +1,31 @@
+<section class="tab mc-editor-tab {{tab.cssClass}}" data-group="primary" data-tab="moons">
+  <fieldset data-list="moons">
+    <legend>{{localize "MULTICLOCK.Editor.Tabs.moons"}}</legend>
+    {{#if moonRows.length}}
+    <div class="mc-rows mc-rows-moons">
+      <div class="mc-row mc-row-head">
+        <span>{{localize "MULTICLOCK.Editor.Moons.Name"}}</span>
+        <span>{{localize "MULTICLOCK.Editor.Moons.Cycle"}}</span>
+        <span data-tooltip="MULTICLOCK.Editor.Moons.OffsetHint">{{localize "MULTICLOCK.Editor.Moons.Offset"}} <i class="fa-solid fa-circle-question" inert></i></span>
+        <span>{{localize "MULTICLOCK.Editor.Moons.Color"}}</span>
+        <span>{{localize "MULTICLOCK.Editor.Moons.Tonight"}}</span>
+        <span></span>
+      </div>
+      {{#each moonRows}}
+      <div class="mc-row" data-index="{{index}}">
+        <input type="text" name="calendar.moons.{{index}}.name" value="{{name}}" aria-label="{{localize 'MULTICLOCK.Editor.Moons.Name'}}">
+        <input type="number" name="calendar.moons.{{index}}.cycle" value="{{cycle}}" min="0.01" step="any" aria-label="{{localize 'MULTICLOCK.Editor.Moons.Cycle'}}">
+        <input type="number" name="calendar.moons.{{index}}.offset" value="{{offset}}" step="any" aria-label="{{localize 'MULTICLOCK.Editor.Moons.Offset'}}">
+        <input type="color" name="calendar.moons.{{index}}.color" value="{{color}}" aria-label="{{localize 'MULTICLOCK.Editor.Moons.Color'}}">
+        <span class="mc-moon-phase" style="{{mcColor color}}">{{phase}}</span>
+        {{> "modules/pf2e-multiclock-and-calendar/templates/editor/row-controls.hbs"}}
+      </div>
+      {{/each}}
+    </div>
+    {{else}}
+    <p class="mc-empty-note">{{localize "MULTICLOCK.Editor.Moons.Empty"}}</p>
+    {{/if}}
+    <button type="button" class="mc-add-row" data-action="addRow"><i class="fa-solid fa-plus" inert></i> {{localize "MULTICLOCK.Editor.Moons.Add"}}</button>
+    <p class="hint">{{localize "MULTICLOCK.Editor.Moons.OffsetHint"}}</p>
+  </fieldset>
+</section>

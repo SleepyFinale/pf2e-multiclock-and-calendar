@@ -1,0 +1,38 @@
+# Build module.zip and attach it plus module.json to a GitHub release.
+# Usage: bump "version" in module.json, commit, then create a release with tag v<version>.
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check tag matches module.json version
+        run: |
+          VERSION=$(jq -r .version module.json)
+          TAG="${GITHUB_REF_NAME#v}"
+          if [ "$VERSION" != "$TAG" ]; then echo "module.json version $VERSION != tag $TAG"; exit 1; fi
+
+      - name: Point download URL at this release
+        run: |
+          jq --arg url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/module.zip" \
+             '.download = $url' module.json > module.tmp.json && mv module.tmp.json module.json
+
+      - name: Build lang/en.json from parts
+        run: python3 tools/merge-lang.py
+
+      - name: Zip module
+        run: zip -r module.zip module.json README.md LICENSE CHANGELOG.md scripts templates styles lang/en.json
+
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" module.zip module.json --clobber

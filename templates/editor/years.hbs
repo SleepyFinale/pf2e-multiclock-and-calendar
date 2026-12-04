@@ -1,0 +1,50 @@
+<section class="tab mc-editor-tab {{tab.cssClass}}" data-group="primary" data-tab="years">
+  <fieldset>
+    <legend>{{localize "MULTICLOCK.Editor.Years.Years"}}</legend>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.Years.YearZero"}}</label>
+      <div class="form-fields"><input type="number" name="calendar.years.yearZero" value="{{cal.years.yearZero}}" step="1"></div>
+      <p class="hint">{{localize "MULTICLOCK.Editor.Years.YearZeroHint"}}</p>
+    </div>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.Years.Era"}}</label>
+      <div class="form-fields"><input type="text" name="calendar.years.era" value="{{cal.years.era}}"></div>
+      <p class="hint">{{localize "MULTICLOCK.Editor.Years.EraHint"}}</p>
+    </div>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.Years.EraBefore"}}</label>
+      <div class="form-fields"><input type="text" name="calendar.years.eraBefore" value="{{cal.years.eraBefore}}"></div>
+      <p class="hint">{{localize "MULTICLOCK.Editor.Years.EraBeforeHint"}}</p>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "MULTICLOCK.Editor.Years.Leap"}}</legend>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.Years.LeapEnabled"}}</label>
+      <div class="form-fields"><input type="checkbox" name="calendar.leapYear.enabled" {{checked cal.leapYear.enabled}}></div>
+    </div>
+    <div class="mc-grid mc-grid-4{{#unless leapEnabled}} mc-dim{{/unless}}">
+      <label>{{localize "MULTICLOCK.Editor.Years.Interval"}}<input type="number" name="calendar.leapYear.interval" value="{{cal.leapYear.interval}}" min="1" step="1"></label>
+      <label>{{localize "MULTICLOCK.Editor.Years.Start"}}<input type="number" name="calendar.leapYear.start" value="{{cal.leapYear.start}}" step="1"></label>
+      <label>{{localize "MULTICLOCK.Editor.Years.Skip"}}<input type="number" name="calendar.leapYear.skipInterval" value="{{cal.leapYear.skipInterval}}" min="0" step="1"></label>
+      <label>{{localize "MULTICLOCK.Editor.Years.Unskip"}}<input type="number" name="calendar.leapYear.unskipInterval" value="{{cal.leapYear.unskipInterval}}" min="0" step="1"></label>
+    </div>
+    <p class="hint">{{localize "MULTICLOCK.Editor.Years.ZeroHint"}} {{localize "MULTICLOCK.Editor.Years.LeapHint"}}</p>
+
+    <div class="mc-preview-block">
+      <span class="mc-preview-label">{{localize "MULTICLOCK.Editor.Years.Next"}}</span>
+      {{#if leapYears.enabled}}
+        {{#if leapYears.years.length}}
+        <ul class="mc-chips">
+          {{#each leapYears.years}}<li class="{{#if current}}is-current{{/if}}">{{year}}</li>{{/each}}
+        </ul>
+        {{else}}
+        <span class="mc-muted">{{leapYears.none}}</span>
+        {{/if}}
+      {{else}}
+      <span class="mc-muted">{{localize "MULTICLOCK.Editor.Years.Disabled"}}</span>
+      {{/if}}
+    </div>
+  </fieldset>
+</section>

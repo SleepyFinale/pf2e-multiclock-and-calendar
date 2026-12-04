@@ -1,0 +1,48 @@
+<section class="tab mc-editor-tab {{tab.cssClass}}" data-group="primary" data-tab="weekdays">
+  <fieldset data-list="weekdays">
+    <legend>{{localize "MULTICLOCK.Editor.Tabs.weekdays"}}</legend>
+    {{#if weekdayRows.length}}
+    <div class="mc-rows mc-rows-weekdays">
+      <div class="mc-row mc-row-head">
+        <span>{{localize "MULTICLOCK.Editor.Weekdays.Name"}}</span>
+        <span>{{localize "MULTICLOCK.Editor.Weekdays.Abbreviation"}}</span>
+        <span class="mc-center">{{localize "MULTICLOCK.Editor.Weekdays.RestDay"}}</span>
+        <span></span>
+      </div>
+      {{#each weekdayRows}}
+      <div class="mc-row" data-index="{{index}}">
+        <input type="text" name="calendar.weekdays.{{index}}.name" value="{{name}}" aria-label="{{localize 'MULTICLOCK.Editor.Weekdays.Name'}}">
+        <input type="text" name="calendar.weekdays.{{index}}.abbreviation" value="{{abbreviation}}" aria-label="{{localize 'MULTICLOCK.Editor.Weekdays.Abbreviation'}}">
+        <span class="mc-center"><input type="checkbox" name="calendar.weekdays.{{index}}.isRestDay" {{checked isRestDay}} aria-label="{{localize 'MULTICLOCK.Editor.Weekdays.RestDay'}}"></span>
+        {{> "modules/pf2e-multiclock-and-calendar/templates/editor/row-controls.hbs"}}
+      </div>
+      {{/each}}
+    </div>
+    {{else}}
+    <p class="mc-empty-note">{{localize "MULTICLOCK.Editor.Weekdays.Empty"}}</p>
+    {{/if}}
+    <button type="button" class="mc-add-row" data-action="addRow"><i class="fa-solid fa-plus" inert></i> {{localize "MULTICLOCK.Editor.Weekdays.Add"}}</button>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "MULTICLOCK.Editor.Weekdays.Weeks"}}</legend>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.Weekdays.Mode"}}</label>
+      <div class="form-fields">
+        <select name="calendar.weeks.mode">
+          {{#each weekModeOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </div>
+      <p class="hint">{{weekModeHint}}</p>
+    </div>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.Weekdays.FirstWeekday"}}</label>
+      <div class="form-fields">
+        <select name="calendar.weeks.firstWeekday">
+          {{#each firstWeekdayOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </div>
+      <p class="hint">{{firstWeekdayHint}}</p>
+    </div>
+  </fieldset>
+</section>

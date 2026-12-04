@@ -1,0 +1,173 @@
+<div class="mc-cal-body">
+  {{#if missing}}
+    <p class="mc-warning"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "MULTICLOCK.Calendar.Missing"}}</p>
+  {{else}}
+    <header class="mc-cal-header" style="{{mcColor clock.color}}">
+      <div class="mc-cal-clock">
+        <i class="{{clock.icon}} mc-clock-icon" inert></i>
+        <span class="mc-name">{{clock.name}}</span>
+        <span class="mc-cal-now" data-tooltip="MULTICLOCK.Calendar.CurrentDate">{{todayLabel}}</span>
+      </div>
+      <nav class="mc-cal-nav">
+        <button type="button" class="mc-icon-btn" data-action="prevYear" data-tooltip="MULTICLOCK.Calendar.PrevYear" aria-label="{{localize "MULTICLOCK.Calendar.PrevYear"}}"><i class="fa-solid fa-angles-left" inert></i></button>
+        <button type="button" class="mc-icon-btn" data-action="prevMonth" data-tooltip="MULTICLOCK.Calendar.PrevMonth" aria-label="{{localize "MULTICLOCK.Calendar.PrevMonth"}}"><i class="fa-solid fa-angle-left" inert></i></button>
+        <div class="mc-cal-title">
+          <select data-mc-field="month" aria-label="{{localize "MULTICLOCK.Calendar.Month"}}">
+            {{#each months}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+          <input type="number" step="1" data-mc-field="year" value="{{year}}" aria-label="{{localize "MULTICLOCK.Calendar.Year"}}" data-tooltip="MULTICLOCK.Calendar.Year">
+          {{#if era}}<span class="mc-era">{{era}}</span>{{/if}}
+        </div>
+        <button type="button" class="mc-icon-btn" data-action="nextMonth" data-tooltip="MULTICLOCK.Calendar.NextMonth" aria-label="{{localize "MULTICLOCK.Calendar.NextMonth"}}"><i class="fa-solid fa-angle-right" inert></i></button>
+        <button type="button" class="mc-icon-btn" data-action="nextYear" data-tooltip="MULTICLOCK.Calendar.NextYear" aria-label="{{localize "MULTICLOCK.Calendar.NextYear"}}"><i class="fa-solid fa-angles-right" inert></i></button>
+        <button type="button" class="mc-today-btn{{#if isCurrentMonth}} mc-active{{/if}}" data-action="today" data-tooltip="MULTICLOCK.Calendar.TodayHint">
+          <i class="fa-solid fa-calendar-day" inert></i> {{localize "MULTICLOCK.Calendar.Today"}}
+        </button>
+      </nav>
+    </header>
+
+    <div class="mc-cal-scroll">
+      {{#if noDays}}
+        <p class="mc-empty-note">{{localize "MULTICLOCK.Calendar.NoDays"}}</p>
+      {{else if intercalary}}
+        <div class="mc-cal-intercalary">
+          <p class="hint"><i class="fa-solid fa-calendar-xmark" inert></i> {{localize "MULTICLOCK.Calendar.IntercalaryHint"}}</p>
+          <ol class="mc-cal-daylist">
+            {{#each days}}
+              <li class="mc-cal-listday{{#if isToday}} mc-today{{/if}}{{#if isSelected}} mc-selected{{/if}}{{#if isPast}} mc-past{{/if}}"
+                  data-action="selectDay" data-day="{{day}}" role="button" tabindex="0" aria-label="{{label}}">
+                <span class="mc-day-num">{{day}}</span>
+                <span class="mc-day-label">{{label}}</span>
+                <span class="mc-day-events">
+                  {{#each allEvents}}
+                    <span class="mc-chip mc-event-chip{{#if gmOnly}} mc-gm-only{{/if}}"{{#if color}} style="--mc-event-color: {{color}}"{{/if}} data-tooltip-text="{{tooltip}}">{{title}}</span>
+                  {{/each}}
+                </span>
+                {{#if moon}}<span class="mc-moon" data-tooltip-text="{{moonTooltip}}">{{moon}}</span>{{/if}}
+              </li>
+            {{/each}}
+          </ol>
+        </div>
+      {{else}}
+        <div class="mc-cal-grid" style="--mc-cols: {{columns}}" role="grid" aria-label="{{monthName}} {{yearLabel}}">
+          {{#each weekdays}}
+            <div class="mc-cal-weekday{{#if isRestDay}} mc-rest{{/if}}" role="columnheader" data-tooltip-text="{{name}}">{{abbr}}</div>
+          {{/each}}
+          {{#each leading}}<div class="mc-cal-blank" aria-hidden="true"></div>{{/each}}
+          {{#each days}}
+            <div class="mc-cal-day{{#if isRestDay}} mc-rest{{/if}}{{#if isToday}} mc-today{{/if}}{{#if isSelected}} mc-selected{{/if}}{{#if isPast}} mc-past{{/if}}"
+                 data-action="selectDay" data-day="{{day}}" role="gridcell" tabindex="0" aria-label="{{label}}" aria-selected="{{#if isSelected}}true{{else}}false{{/if}}">
+              <div class="mc-day-top">
+                <span class="mc-day-num">{{day}}</span>
+                {{#if moon}}<span class="mc-moon" data-tooltip-text="{{moonTooltip}}">{{moon}}</span>{{/if}}
+              </div>
+              <div class="mc-day-events">
+                {{#each events}}
+                  <span class="mc-event-chip{{#if gmOnly}} mc-gm-only{{/if}}{{#if ../../isGM}} mc-editable{{/if}}"{{#if color}} style="--mc-event-color: {{color}}"{{/if}}
+                        {{#if ../../isGM}}data-action="editEvent" data-event-id="{{id}}"{{/if}} data-tooltip-text="{{tooltip}}">{{title}}</span>
+                {{/each}}
+                {{#if more}}<span class="mc-more">{{moreLabel}}</span>{{/if}}
+              </div>
+            </div>
+          {{/each}}
+          {{#each trailing}}<div class="mc-cal-blank" aria-hidden="true"></div>{{/each}}
+        </div>
+      {{/if}}
+
+      {{#if selectedDay}}
+        <section class="mc-cal-selected">
+          <header>
+            <h3>
+              {{#if selectedDay.isToday}}<i class="fa-solid fa-location-dot mc-today-icon" data-tooltip="MULTICLOCK.Calendar.Today"></i>{{/if}}
+              {{selectedDay.label}}
+              {{#if selectedDay.moon}}<span class="mc-moon" data-tooltip-text="{{selectedDay.moonTooltip}}">{{selectedDay.moon}}</span>{{/if}}
+            </h3>
+            <div class="mc-cal-day-actions">
+              {{#if canSetDate}}{{#unless selectedDay.isToday}}
+                <button type="button" data-action="setDateToDay" data-tooltip="MULTICLOCK.Calendar.SetDateHint">
+                  <i class="fa-solid fa-calendar-check" inert></i> {{localize "MULTICLOCK.Calendar.SetDate"}}
+                </button>
+              {{/unless}}{{/if}}
+              {{#if isGM}}
+                <button type="button" data-action="addEvent">
+                  <i class="fa-solid fa-calendar-plus" inert></i> {{localize "MULTICLOCK.Calendar.AddEvent"}}
+                </button>
+              {{/if}}
+            </div>
+          </header>
+          {{#if selectedDay.events.length}}
+            <ul class="mc-event-list">
+              {{#each selectedDay.events}}
+                <li class="mc-event-row mc-event-detail{{#if past}} mc-past{{/if}}{{#if gmOnly}} mc-gm-only{{/if}}" data-event-id="{{id}}"{{#if color}} style="--mc-event-color: {{color}}"{{/if}}>
+                  <span class="mc-event-time">{{time}}</span>
+                  <div class="mc-event-main">
+                    <span class="mc-event-title">{{title}}</span>
+                    {{#if description}}<p class="mc-event-desc">{{description}}</p>{{/if}}
+                  </div>
+                  {{#if repeatIcon}}<i class="{{repeatIcon}} mc-event-flag" data-tooltip-text="{{repeatLabel}}"></i>{{/if}}
+                  {{#if gmOnly}}<i class="fa-solid fa-eye-slash mc-event-flag" data-tooltip="MULTICLOCK.Calendar.Visibility.gm"></i>{{/if}}
+                  {{#if ../isGM}}
+                    {{#if announce}}<i class="fa-solid fa-bullhorn mc-event-flag" data-tooltip="MULTICLOCK.Calendar.AnnounceOn"></i>{{/if}}
+                    <span class="mc-event-controls">
+                      <button type="button" class="mc-icon-btn" data-action="editEvent" data-tooltip="MULTICLOCK.Calendar.EditEvent" aria-label="{{localize "MULTICLOCK.Calendar.EditEvent"}}"><i class="fa-solid fa-pen" inert></i></button>
+                      <button type="button" class="mc-icon-btn" data-action="deleteEvent" data-tooltip="MULTICLOCK.Calendar.DeleteEvent" aria-label="{{localize "MULTICLOCK.Calendar.DeleteEvent"}}"><i class="fa-solid fa-trash" inert></i></button>
+                    </span>
+                  {{/if}}
+                </li>
+              {{/each}}
+            </ul>
+          {{else}}
+            <p class="mc-empty-note">{{localize "MULTICLOCK.Calendar.NoEventsDay"}}</p>
+          {{/if}}
+        </section>
+      {{/if}}
+
+      <div class="mc-cal-lists">
+        <section class="mc-cal-month-events">
+          <h4><i class="fa-solid fa-list" inert></i> {{localize "MULTICLOCK.Calendar.ThisMonth"}}</h4>
+          {{#if monthEvents.length}}
+            <ul class="mc-event-list mc-compact-events">
+              {{#each monthEvents}}
+                <li class="mc-event-row{{#if past}} mc-past{{/if}}{{#if gmOnly}} mc-gm-only{{/if}}" data-event-id="{{id}}"{{#if color}} style="--mc-event-color: {{color}}"{{/if}}>
+                  <span class="mc-event-date" data-tooltip-text="{{dayTooltip}}">{{dateLabel}}</span>
+                  <span class="mc-event-time">{{time}}</span>
+                  <span class="mc-event-title" data-tooltip-text="{{tooltip}}">{{title}}</span>
+                  {{#if repeatIcon}}<i class="{{repeatIcon}} mc-event-flag" data-tooltip-text="{{repeatLabel}}"></i>{{/if}}
+                  {{#if gmOnly}}<i class="fa-solid fa-eye-slash mc-event-flag" data-tooltip="MULTICLOCK.Calendar.Visibility.gm"></i>{{/if}}
+                  {{#if ../isGM}}
+                    <span class="mc-event-controls">
+                      <button type="button" class="mc-icon-btn" data-action="editEvent" data-tooltip="MULTICLOCK.Calendar.EditEvent" aria-label="{{localize "MULTICLOCK.Calendar.EditEvent"}}"><i class="fa-solid fa-pen" inert></i></button>
+                      <button type="button" class="mc-icon-btn" data-action="deleteEvent" data-tooltip="MULTICLOCK.Calendar.DeleteEvent" aria-label="{{localize "MULTICLOCK.Calendar.DeleteEvent"}}"><i class="fa-solid fa-trash" inert></i></button>
+                    </span>
+                  {{/if}}
+                </li>
+              {{/each}}
+            </ul>
+          {{else}}
+            <p class="mc-empty-note">{{localize "MULTICLOCK.Calendar.NoEventsMonth"}}</p>
+          {{/if}}
+        </section>
+
+        <section class="mc-cal-upcoming">
+          <h4><i class="fa-solid fa-hourglass-start" inert></i> {{localize "MULTICLOCK.Calendar.Upcoming"}}</h4>
+          {{#if upcoming.length}}
+            <ul class="mc-event-list mc-compact-events">
+              {{#each upcoming}}
+                <li class="mc-event-row{{#if gmOnly}} mc-gm-only{{/if}}" data-event-id="{{id}}"{{#if color}} style="--mc-event-color: {{color}}"{{/if}}>
+                  <a class="mc-event-goto" data-action="gotoEvent" data-year="{{year}}" data-month="{{month}}" data-day="{{day}}" data-tooltip-text="{{dateLabel}}">
+                    <span class="mc-event-title">{{title}}</span>
+                    <span class="mc-event-when">{{inLabel}}</span>
+                  </a>
+                  <span class="mc-event-time">{{time}}</span>
+                  {{#if repeatIcon}}<i class="{{repeatIcon}} mc-event-flag" data-tooltip-text="{{repeatLabel}}"></i>{{/if}}
+                </li>
+              {{/each}}
+            </ul>
+          {{else}}
+            <p class="mc-empty-note">{{localize "MULTICLOCK.Calendar.NoUpcoming"}}</p>
+          {{/if}}
+        </section>
+      </div>
+    </div>
+  {{/if}}
+</div>

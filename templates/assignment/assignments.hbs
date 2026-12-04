@@ -1,0 +1,182 @@
+<div class="mc-asg-body">
+  <nav class="mc-asg-tabs" role="tablist">
+    <button type="button" class="mc-asg-tab{{#if isActors}} active{{/if}}" role="tab" aria-selected="{{isActors}}" data-action="switchTab" data-tab="actors">
+      <i class="fa-solid fa-users" inert></i> {{localize "MULTICLOCK.Assignments.Tab.Actors"}}
+      <span class="mc-asg-count">{{assignedActors}}/{{actorCount}}</span>
+    </button>
+    <button type="button" class="mc-asg-tab{{#if isScenes}} active{{/if}}" role="tab" aria-selected="{{isScenes}}" data-action="switchTab" data-tab="scenes">
+      <i class="fa-solid fa-map" inert></i> {{localize "MULTICLOCK.Assignments.Tab.Scenes"}}
+      <span class="mc-asg-count">{{assignedScenes}}/{{sceneCount}}</span>
+    </button>
+    <div class="mc-asg-legend">
+      {{#each legend}}
+      <span class="mc-chip{{#if isDefault}} is-default{{/if}}" style="{{mcColor color}}"
+            data-tooltip-text="{{localize "MULTICLOCK.Assignments.LegendHint" actors=actors scenes=scenes}}">
+        <span class="mc-chip-dot"></span>{{name}}{{#if isDefault}} <i class="fa-solid fa-star" inert></i>{{/if}}
+      </span>
+      {{/each}}
+    </div>
+  </nav>
+
+  <div class="mc-asg-options">
+    <label class="mc-asg-check" data-tooltip="MULTICLOCK.Assign.RebaseHint">
+      <input type="checkbox" data-opt="rebase" {{checked opts.rebase}}> {{localize "MULTICLOCK.Assign.Rebase"}}
+    </label>
+    <label class="mc-asg-check" data-tooltip="MULTICLOCK.Assign.MembersHint">
+      <input type="checkbox" data-opt="members" {{checked opts.members}}> {{localize "MULTICLOCK.Assign.Members"}}
+    </label>
+    {{#if canOpenManager}}
+    <button type="button" class="mc-asg-manager" data-action="openManager">
+      <i class="fa-solid fa-clock" inert></i> {{localize "MULTICLOCK.Assignments.OpenManager"}}
+    </button>
+    {{/if}}
+  </div>
+
+  {{#unless hasClocks}}
+  <p class="mc-asg-empty"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "MULTICLOCK.Assign.NoClocks"}}</p>
+  {{/unless}}
+
+  {{!-- ============ Actors ============ --}}
+  <section class="mc-asg-pane{{#if isActors}} active{{/if}}" data-pane="actors" role="tabpanel">
+    <div class="mc-asg-filters">
+      <input type="search" data-filter="search" value="{{filters.actors.search}}" placeholder="{{localize "MULTICLOCK.Assignments.Search"}}" aria-label="{{localize "MULTICLOCK.Assignments.Search"}}">
+      <select data-filter="type" aria-label="{{localize "MULTICLOCK.Assignments.TypeFilter"}}">
+        {{selectOptions typeOptions selected=filters.actors.type}}
+      </select>
+      <label class="mc-asg-check">
+        <input type="checkbox" data-filter="assigned" {{checked filters.actors.assigned}}> {{localize "MULTICLOCK.Assignments.OnlyAssigned"}}
+      </label>
+    </div>
+
+    {{#if actors.length}}
+    <div class="mc-asg-scroll">
+      <table class="mc-asg-table">
+        <thead>
+          <tr>
+            <th class="mc-col-check"><input type="checkbox" data-select-all aria-label="{{localize "MULTICLOCK.Assignments.SelectAll"}}"></th>
+            <th class="mc-col-img"></th>
+            <th class="mc-col-name">{{localize "MULTICLOCK.Assignments.Col.Name"}}</th>
+            <th class="mc-col-type">{{localize "MULTICLOCK.Assignments.Col.Type"}}</th>
+            <th class="mc-col-clock">{{localize "MULTICLOCK.Assignments.Col.Assigned"}}</th>
+            <th class="mc-col-effective">{{localize "MULTICLOCK.Assignments.Col.Effective"}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each actors}}
+          <tr class="mc-asg-row{{#if explicitId}} is-assigned{{/if}}" data-id="{{id}}" data-type="{{typeGroup}}" data-search="{{search}}" data-assigned="{{#if explicitId}}1{{else}}0{{/if}}">
+            <td class="mc-col-check"><input type="checkbox" data-select {{checked selected}} aria-label="{{name}}"></td>
+            <td class="mc-col-img"><img src="{{img}}" alt="" loading="lazy"></td>
+            <td class="mc-col-name">
+              <a class="mc-asg-name" data-action="openSheet">{{name}}</a>
+              {{#if members}}<span class="mc-asg-sub"><i class="fa-solid fa-users" inert></i> {{members}}</span>{{/if}}
+            </td>
+            <td class="mc-col-type">{{typeLabel}}</td>
+            <td class="mc-col-clock">
+              <select data-field="clock" aria-label="{{localize "MULTICLOCK.Assign.Clock"}}">
+                {{selectOptions @root.clockOptions selected=explicitId}}
+              </select>
+              {{#if missing}}<i class="fa-solid fa-triangle-exclamation mc-asg-warn" data-tooltip="MULTICLOCK.Assign.Reason.Missing"></i>{{/if}}
+            </td>
+            <td class="mc-col-effective">
+              <span class="mc-chip" style="{{mcColor effective.color}}" data-tooltip-text="{{reason}}">
+                <span class="mc-chip-dot"></span>{{effective.name}}
+              </span>
+              <a class="mc-asg-more" data-action="openDialog" data-tooltip="MULTICLOCK.Assign.Title"><i class="fa-solid fa-ellipsis" inert></i></a>
+            </td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+      <p class="mc-asg-nomatch" hidden>
+        {{localize "MULTICLOCK.Assignments.NoMatch"}}
+        <a data-action="clearFilters">{{localize "MULTICLOCK.Assignments.ClearFilters"}}</a>
+      </p>
+    </div>
+
+    <footer class="mc-asg-bulk">
+      <span class="mc-asg-selcount"></span>
+      <label>{{localize "MULTICLOCK.Assignments.BulkAssign"}}</label>
+      <select data-bulk="clock" aria-label="{{localize "MULTICLOCK.Assign.Clock"}}">
+        {{selectOptions clockOptions}}
+      </select>
+      <button type="button" data-action="bulkApply"><i class="fa-solid fa-check" inert></i> {{localize "MULTICLOCK.Assignments.Apply"}}</button>
+    </footer>
+    {{else}}
+    <p class="mc-asg-empty">{{localize "MULTICLOCK.Assignments.NoActors"}}</p>
+    {{/if}}
+  </section>
+
+  {{!-- ============ Scenes ============ --}}
+  <section class="mc-asg-pane{{#if isScenes}} active{{/if}}" data-pane="scenes" role="tabpanel">
+    <div class="mc-asg-filters">
+      <input type="search" data-filter="search" value="{{filters.scenes.search}}" placeholder="{{localize "MULTICLOCK.Assignments.Search"}}" aria-label="{{localize "MULTICLOCK.Assignments.Search"}}">
+      <label class="mc-asg-check">
+        <input type="checkbox" data-filter="assigned" {{checked filters.scenes.assigned}}> {{localize "MULTICLOCK.Assignments.OnlyAssigned"}}
+      </label>
+    </div>
+
+    {{#if scenes.length}}
+    <div class="mc-asg-scroll">
+      <table class="mc-asg-table">
+        <thead>
+          <tr>
+            <th class="mc-col-check"><input type="checkbox" data-select-all aria-label="{{localize "MULTICLOCK.Assignments.SelectAll"}}"></th>
+            <th class="mc-col-img"></th>
+            <th class="mc-col-name">{{localize "MULTICLOCK.Assignments.Col.Name"}}</th>
+            <th class="mc-col-clock">{{localize "MULTICLOCK.Assignments.Col.Assigned"}}</th>
+            <th class="mc-col-tri">{{localize "MULTICLOCK.Assignments.Col.Enforce"}}</th>
+            <th class="mc-col-tri">{{localize "MULTICLOCK.Assignments.Col.Darkness"}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each scenes}}
+          <tr class="mc-asg-row{{#if explicitId}} is-assigned{{/if}}" data-id="{{id}}" data-search="{{search}}" data-assigned="{{#if explicitId}}1{{else}}0{{/if}}">
+            <td class="mc-col-check"><input type="checkbox" data-select {{checked selected}} aria-label="{{name}}"></td>
+            <td class="mc-col-img"><img class="mc-asg-thumb" src="{{img}}" alt="" loading="lazy"></td>
+            <td class="mc-col-name">
+              <a class="mc-asg-name" data-action="openSheet">{{name}}</a>
+              <span class="mc-asg-sub">
+                {{#if active}}<span class="mc-asg-marker is-active" data-tooltip="MULTICLOCK.Assignments.Active"><i class="fa-solid fa-bullseye" inert></i> {{localize "MULTICLOCK.Assignments.ActiveShort"}}</span>{{/if}}
+                {{#if viewed}}<span class="mc-asg-marker" data-tooltip-text="{{viewersHint}}"><i class="fa-solid fa-eye" inert></i></span>{{/if}}
+                <span class="mc-chip" style="{{mcColor effective.color}}" data-tooltip-text="{{reason}}"><span class="mc-chip-dot"></span>{{effective.name}}</span>
+              </span>
+            </td>
+            <td class="mc-col-clock">
+              <select data-field="clock" aria-label="{{localize "MULTICLOCK.Assign.Clock"}}">
+                {{selectOptions @root.clockOptions selected=explicitId}}
+              </select>
+              {{#if missing}}<i class="fa-solid fa-triangle-exclamation mc-asg-warn" data-tooltip="MULTICLOCK.Assign.Reason.Missing"></i>{{/if}}
+            </td>
+            <td class="mc-col-tri">
+              <select data-field="enforce" aria-label="{{localize "MULTICLOCK.SceneConfig.Enforce"}}"{{#unless explicitId}} data-tooltip="MULTICLOCK.Assignments.EnforceNeedsClock"{{/unless}}>
+                {{selectOptions @root.enforceOptions selected=enforce}}
+              </select>
+            </td>
+            <td class="mc-col-tri">
+              <select data-field="darkness" aria-label="{{localize "MULTICLOCK.SceneConfig.Darkness"}}">
+                {{selectOptions @root.darknessOptions selected=darkness}}
+              </select>
+            </td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+      <p class="mc-asg-nomatch" hidden>
+        {{localize "MULTICLOCK.Assignments.NoMatch"}}
+        <a data-action="clearFilters">{{localize "MULTICLOCK.Assignments.ClearFilters"}}</a>
+      </p>
+    </div>
+
+    <footer class="mc-asg-bulk">
+      <span class="mc-asg-selcount"></span>
+      <label>{{localize "MULTICLOCK.Assignments.BulkAssign"}}</label>
+      <select data-bulk="clock" aria-label="{{localize "MULTICLOCK.Assign.Clock"}}">
+        {{selectOptions clockOptions}}
+      </select>
+      <button type="button" data-action="bulkApply"><i class="fa-solid fa-check" inert></i> {{localize "MULTICLOCK.Assignments.Apply"}}</button>
+    </footer>
+    {{else}}
+    <p class="mc-asg-empty">{{localize "MULTICLOCK.Assignments.NoScenes"}}</p>
+    {{/if}}
+  </section>
+</div>

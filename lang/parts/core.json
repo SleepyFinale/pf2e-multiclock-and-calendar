@@ -1,0 +1,39 @@
+{
+  "MULTICLOCK": {
+    "Title": "Multi-Clock & Calendars",
+    "Ordinal": { "one": "{n}st", "two": "{n}nd", "few": "{n}rd", "other": "{n}th" },
+    "Moon": {
+      "new": "New Moon", "waxingCrescent": "Waxing Crescent", "firstQuarter": "First Quarter", "waxingGibbous": "Waxing Gibbous",
+      "full": "Full Moon", "waningGibbous": "Waning Gibbous", "lastQuarter": "Last Quarter", "waningCrescent": "Waning Crescent"
+    },
+    "Unit": {
+      "year": "year", "years": "years", "day": "day", "days": "days", "hour": "hour", "hours": "hours",
+      "minute": "minute", "minutes": "minutes", "second": "second", "seconds": "seconds"
+    },
+    "Time": { "AM": "AM", "PM": "PM" },
+    "Error": {
+      "GMOnly": "Only a GM can do that.",
+      "NoPermission": "You don't have permission to change this clock.",
+      "NoGM": "No GM is connected, so the clock cannot be changed right now.",
+      "EffectsUnsupported": "Multi-Clock: per-clock effect durations could not be enabled on this Foundry version. Effects will follow core world time."
+    },
+    "Notify": {
+      "FirstClock": "Multi-Clock created your first clock, \"{name}\", from the PF2e World Clock and linked it to Foundry's world time."
+    },
+    "Manager": { "CopyName": "{name} (Copy)" },
+    "Settings": {
+      "Manager": { "Name": "Clocks & Calendars", "Label": "Open Clock Manager", "Hint": "Create, edit and assign clocks and calendars." },
+      "PlayersCanView": { "Name": "Players can view clocks", "Hint": "Show the clock HUD button to players. Players only see clocks relevant to them." },
+      "PlayersSeeAll": { "Name": "Players see all clocks", "Hint": "Players see every non-hidden clock instead of only the clocks of their characters and current scene." },
+      "PlayersCanAdvance": { "Name": "Players can change time", "Hint": "Default for clocks set to \"default\": players may advance or rewind the clocks they can see." },
+      "TakeOver": { "Name": "Replace the PF2e World Clock", "Hint": "Hide the PF2e World Clock button and stop it from syncing scene darkness; this module's clocks take over." },
+      "DarknessDefault": { "Name": "Sync scene darkness by default", "Hint": "Scenes whose darkness setting is \"Default\" follow their clock's time of day." },
+      "EnforceDefault": { "Name": "Scenes force their clock on tokens by default", "Hint": "When a scene has its own clock, actors placed on it as tokens are moved onto that clock (effects keep their remaining time)." },
+      "ChatTimestamps": { "Name": "Stamp chat messages with in-world dates", "Hint": "Chat messages show the date and time of the speaker's clock." },
+      "RealtimeInterval": { "Name": "Real-time tick (seconds)", "Hint": "How often clocks running in real time are saved. Lower is smoother but writes more often." },
+      "TimeConvention": { "Name": "Time format", "Hint": "12- or 24-hour display (12-hour only applies to calendars with an even number of hours per day).", "24": "24-hour", "12": "12-hour" },
+      "HudAutoOpen": { "Name": "Open clock HUD on load", "Hint": "Show the clock HUD automatically when the world loads." },
+      "HudCompact": { "Name": "Compact clock HUD", "Hint": "Use a smaller HUD layout." }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "MULTICLOCK": {
+    "Announce": {
+      "Passes": "Time passes: {duration}",
+      "Rewinds": "Time rewinds: {duration}",
+      "Dawn": "Dawn breaks.",
+      "Dusk": "Night falls.",
+      "NewDay": "A new day begins.",
+      "NewYear": "A new year begins: {year}.",
+      "Season": "{season} begins.",
+      "GMOnly": "Only visible to GMs"
+    },
+    "Events": {
+      "AllDay": "All day",
+      "GMOnly": "Only visible to GMs",
+      "Truncated": "{clock} jumped far ahead; reminders for older events were skipped.",
+      "UnknownClock": "Unknown clock: {id}",
+      "UnknownEvent": "Unknown event: {id}"
+    },
+    "Enricher": {
+      "Unknown": "[unknown clock: {ref}]",
+      "Hidden": "[unknown date]",
+      "BadDate": "[invalid date: {date}]",
+      "Tooltip": "{clock}: {date}, {time}",
+      "Now": "now",
+      "In": "in {duration}",
+      "Ago": "{duration} ago",
+      "Period": {
+        "night": "Night",
+        "dawn": "Dawn",
+        "morning": "Morning",
+        "noon": "Noon",
+        "afternoon": "Afternoon",
+        "dusk": "Dusk"
+      }
+    },
+    "Chat": {
+      "Speaker": "Multi-Clock",
+      "StampTooltip": "{clock}: {date}, {time}",
+      "ListTitle": "Clocks",
+      "NoClocks": "No clocks are available to you.",
+      "UnknownClock": "No clock named \"{name}\".",
+      "UnknownCommand": "Unknown clock command \"{command}\".",
+      "BadAmount": "Couldn't read an amount of time from \"{text}\". Try \"8h\", \"-10m\" or \"2 days\".",
+      "BadDate": "Couldn't read a valid date from \"{text}\". Use year-month-day with a 1-based month, e.g. \"4725-3-12 09:30\".",
+      "Done": "{clock}: {date}, {time}",
+      "Help": {
+        "Title": "Clock commands",
+        "List": "List the clocks you can see.",
+        "Advance": "Advance (or rewind with a minus sign) a clock.",
+        "TimeOfDay": "Move a clock to the next dawn, noon, dusk or midnight.",
+        "Set": "Set a clock's date (1-based month), optionally with a time.",
+        "Units": "Units: r (rounds), s, m, h, d, w, mo (months), y (years); full words work too.",
+        "ClockRef": "[clock] is a clock name, \"scene\" or \"default\". Without it, the current scene's clock is used (players: their own clock)."
+      }
+    }
+  }
+}

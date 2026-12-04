@@ -1,0 +1,737 @@
+{
+  "MULTICLOCK": {
+    "Assign": {
+      "Title": "Assign Clock",
+      "TitleOne": "Assign Clock: {name}",
+      "TitleMany": "Assign Clock: {count} documents",
+      "HeaderButton": "Clock",
+      "Menu": "Assign Clock…",
+      "Token": "token",
+      "DefaultOption": "Default clock ({name})",
+      "Keep": "— Keep current —",
+      "Enforcing": "forces its clock on tokens",
+      "MemberCount": "{count} member(s)",
+      "ChipTooltip": "{clock}: {date}, {time}",
+      "ChipClick": "Click to open the calendar.",
+      "ChipClickGM": "Click to change the clock.",
+      "DirectoryTooltip": "Clock: {clock}",
+      "Submit": "Assign",
+      "Legend": "Clock",
+      "Clock": "Clock",
+      "ClockHint": "The default clock follows whatever clock is set as default in the Clock Manager.",
+      "Rebase": "Keep remaining effect durations",
+      "RebaseHint": "Shift the start of timed effects so they keep the time they had left when the actor changes clock.",
+      "Members": "Also assign party members",
+      "MembersHint": "Parties: assign every member of the party to the same clock.",
+      "NoClocks": "There are no clocks yet. Create one in the Clock Manager.",
+      "Option": {
+        "Default": "Default ({value})",
+        "Enabled": "Enabled",
+        "Disabled": "Disabled"
+      },
+      "Reason": {
+        "ForcedByScene": "Forced by scene \"{scene}\"",
+        "Assigned": "Assigned",
+        "Missing": "Assigned clock no longer exists; using the default clock",
+        "FromScene": "From scene \"{scene}\"",
+        "Default": "Default clock"
+      },
+      "Error": {
+        "UnknownClock": "Unknown clock \"{id}\".",
+        "Unsupported": "Clocks can only be assigned to actors, tokens and scenes."
+      },
+      "Notify": {
+        "Assigned": "Assigned {count} document(s) to {clock}.",
+        "Updated": "Clock settings updated.",
+        "NoTargets": "Nothing to assign: select at least one actor, token or scene.",
+        "Moved": "{actor} was moved to the clock \"{clock}\" of scene \"{scene}\".",
+        "MovedConflict": "{actor} was moved to the clock \"{clock}\" of scene \"{scene}\", but also has tokens on {scenes}, which force a different clock. The latest placement wins.",
+        "SceneMoved": "{count} actor(s) on scene \"{scene}\" were moved to the clock \"{clock}\"."
+      }
+    },
+    "Assignments": {
+      "Title": "Clock Assignments",
+      "Tab": {
+        "Actors": "Actors",
+        "Scenes": "Scenes"
+      },
+      "LegendHint": "In use by {actors} actor(s) and {scenes} scene(s)",
+      "OpenManager": "Clock Manager",
+      "Search": "Search by name…",
+      "TypeFilter": "Actor type",
+      "OnlyAssigned": "Only assigned",
+      "SelectAll": "Select all visible",
+      "Selected": "{count} selected",
+      "BulkAssign": "Assign selected to",
+      "Apply": "Apply",
+      "NoMatch": "Nothing matches the filters.",
+      "ClearFilters": "Clear filters",
+      "NoActors": "This world has no actors.",
+      "NoScenes": "This world has no scenes.",
+      "Active": "Active scene",
+      "ActiveShort": "Active",
+      "ViewedBy": "Viewed by {names}",
+      "EnforceNeedsClock": "Only scenes with their own clock can force it on tokens.",
+      "Col": {
+        "Name": "Name",
+        "Type": "Type",
+        "Assigned": "Assigned clock",
+        "Effective": "Uses",
+        "Enforce": "Force on tokens",
+        "Darkness": "Darkness sync"
+      },
+      "Type": {
+        "all": "All types",
+        "character": "Characters",
+        "npc": "NPCs",
+        "party": "Parties",
+        "familiar": "Familiars",
+        "other": "Others"
+      }
+    },
+    "SceneConfig": {
+      "Legend": "Clock",
+      "Clock": "Scene clock",
+      "ClockHint": "The clock this scene follows for darkness, combat time and its tokens.",
+      "Enforce": "Force clock on tokens",
+      "EnforceHint": "Actors placed on this scene as tokens are moved onto the scene's clock; their effects keep their remaining durations. Only applies when the scene has its own clock.",
+      "Darkness": "Sync darkness",
+      "DarknessHint": "Scene darkness follows the time of day of the scene's clock."
+    },
+    "Title": "Multi-Clock & Calendars",
+    "Ordinal": {
+      "one": "{n}st",
+      "two": "{n}nd",
+      "few": "{n}rd",
+      "other": "{n}th"
+    },
+    "Moon": {
+      "new": "New Moon",
+      "waxingCrescent": "Waxing Crescent",
+      "firstQuarter": "First Quarter",
+      "waxingGibbous": "Waxing Gibbous",
+      "full": "Full Moon",
+      "waningGibbous": "Waning Gibbous",
+      "lastQuarter": "Last Quarter",
+      "waningCrescent": "Waning Crescent"
+    },
+    "Unit": {
+      "year": "year",
+      "years": "years",
+      "day": "day",
+      "days": "days",
+      "hour": "hour",
+      "hours": "hours",
+      "minute": "minute",
+      "minutes": "minutes",
+      "second": "second",
+      "seconds": "seconds"
+    },
+    "Time": {
+      "AM": "AM",
+      "PM": "PM"
+    },
+    "Error": {
+      "GMOnly": "Only a GM can do that.",
+      "NoPermission": "You don't have permission to change this clock.",
+      "NoGM": "No GM is connected, so the clock cannot be changed right now.",
+      "EffectsUnsupported": "Multi-Clock: per-clock effect durations could not be enabled on this Foundry version. Effects will follow core world time."
+    },
+    "Notify": {
+      "FirstClock": "Multi-Clock created your first clock, \"{name}\", from the PF2e World Clock and linked it to Foundry's world time."
+    },
+    "Manager": {
+      "CopyName": "{name} (Copy)"
+    },
+    "Settings": {
+      "Manager": {
+        "Name": "Clocks & Calendars",
+        "Label": "Open Clock Manager",
+        "Hint": "Create, edit and assign clocks and calendars."
+      },
+      "PlayersCanView": {
+        "Name": "Players can view clocks",
+        "Hint": "Show the clock HUD button to players. Players only see clocks relevant to them."
+      },
+      "PlayersSeeAll": {
+        "Name": "Players see all clocks",
+        "Hint": "Players see every non-hidden clock instead of only the clocks of their characters and current scene."
+      },
+      "PlayersCanAdvance": {
+        "Name": "Players can change time",
+        "Hint": "Default for clocks set to \"default\": players may advance or rewind the clocks they can see."
+      },
+      "TakeOver": {
+        "Name": "Replace the PF2e World Clock",
+        "Hint": "Hide the PF2e World Clock button and stop it from syncing scene darkness; this module's clocks take over."
+      },
+      "DarknessDefault": {
+        "Name": "Sync scene darkness by default",
+        "Hint": "Scenes whose darkness setting is \"Default\" follow their clock's time of day."
+      },
+      "EnforceDefault": {
+        "Name": "Scenes force their clock on tokens by default",
+        "Hint": "When a scene has its own clock, actors placed on it as tokens are moved onto that clock (effects keep their remaining time)."
+      },
+      "ChatTimestamps": {
+        "Name": "Stamp chat messages with in-world dates",
+        "Hint": "Chat messages show the date and time of the speaker's clock."
+      },
+      "RealtimeInterval": {
+        "Name": "Real-time tick (seconds)",
+        "Hint": "How often clocks running in real time are saved. Lower is smoother but writes more often."
+      },
+      "TimeConvention": {
+        "Name": "Time format",
+        "Hint": "12- or 24-hour display (12-hour only applies to calendars with an even number of hours per day).",
+        "24": "24-hour",
+        "12": "12-hour"
+      },
+      "HudAutoOpen": {
+        "Name": "Open clock HUD on load",
+        "Hint": "Show the clock HUD automatically when the world loads."
+      },
+      "HudCompact": {
+        "Name": "Compact clock HUD",
+        "Hint": "Use a smaller HUD layout."
+      }
+    },
+    "Announce": {
+      "Passes": "Time passes: {duration}",
+      "Rewinds": "Time rewinds: {duration}",
+      "Dawn": "Dawn breaks.",
+      "Dusk": "Night falls.",
+      "NewDay": "A new day begins.",
+      "NewYear": "A new year begins: {year}.",
+      "Season": "{season} begins.",
+      "GMOnly": "Only visible to GMs"
+    },
+    "Events": {
+      "AllDay": "All day",
+      "GMOnly": "Only visible to GMs",
+      "Truncated": "{clock} jumped far ahead; reminders for older events were skipped.",
+      "UnknownClock": "Unknown clock: {id}",
+      "UnknownEvent": "Unknown event: {id}"
+    },
+    "Enricher": {
+      "Unknown": "[unknown clock: {ref}]",
+      "Hidden": "[unknown date]",
+      "BadDate": "[invalid date: {date}]",
+      "Tooltip": "{clock}: {date}, {time}",
+      "Now": "now",
+      "In": "in {duration}",
+      "Ago": "{duration} ago",
+      "Period": {
+        "night": "Night",
+        "dawn": "Dawn",
+        "morning": "Morning",
+        "noon": "Noon",
+        "afternoon": "Afternoon",
+        "dusk": "Dusk"
+      }
+    },
+    "Chat": {
+      "Speaker": "Multi-Clock",
+      "StampTooltip": "{clock}: {date}, {time}",
+      "ListTitle": "Clocks",
+      "NoClocks": "No clocks are available to you.",
+      "UnknownClock": "No clock named \"{name}\".",
+      "UnknownCommand": "Unknown clock command \"{command}\".",
+      "BadAmount": "Couldn't read an amount of time from \"{text}\". Try \"8h\", \"-10m\" or \"2 days\".",
+      "BadDate": "Couldn't read a valid date from \"{text}\". Use year-month-day with a 1-based month, e.g. \"4725-3-12 09:30\".",
+      "Done": "{clock}: {date}, {time}",
+      "Help": {
+        "Title": "Clock commands",
+        "List": "List the clocks you can see.",
+        "Advance": "Advance (or rewind with a minus sign) a clock.",
+        "TimeOfDay": "Move a clock to the next dawn, noon, dusk or midnight.",
+        "Set": "Set a clock's date (1-based month), optionally with a time.",
+        "Units": "Units: r (rounds), s, m, h, d, w, mo (months), y (years); full words work too.",
+        "ClockRef": "[clock] is a clock name, \"scene\" or \"default\". Without it, the current scene's clock is used (players: their own clock)."
+      }
+    },
+    "Hud": {
+      "Toggle": "Clocks & Calendars",
+      "Keybinding": "Toggle the clock HUD",
+      "KeybindingHint": "Open or close the Multi-Clock HUD.",
+      "NoAccess": "The GM has not allowed players to view the clocks.",
+      "Empty": "No clock is available to you right now.",
+      "EmptyGM": "There are no clocks yet.",
+      "CreateClock": "Create a clock",
+      "Compact": "Compact view",
+      "Expanded": "Full view",
+      "OpenManager": "Clock manager",
+      "OpenAssignments": "Clock assignments",
+      "Collapse": "Collapse",
+      "Expand": "Expand",
+      "Badge": {
+        "Default": "Default clock",
+        "Linked": "Linked to Foundry's world time: moving this clock moves core time, and vice versa",
+        "Hidden": "Hidden from players"
+      },
+      "ThisScene": "This scene",
+      "ThisSceneHint": "The current scene uses this clock",
+      "YourCharacter": "Your character",
+      "CharacterHint": "{name} uses this clock",
+      "Selected": "Selected",
+      "SelectedHint": "Selected tokens on this clock: {names}",
+      "Intercalary": "Intercalary",
+      "IntercalaryHint": "An intercalary day: it belongs to no week and has no weekday",
+      "AllDay": "All day",
+      "GMOnlyEvent": "Only visible to the GM",
+      "Period": {
+        "night": "Night",
+        "dawn": "Dawn",
+        "morning": "Morning",
+        "noon": "Midday",
+        "afternoon": "Afternoon",
+        "dusk": "Dusk"
+      },
+      "Anchor": {
+        "dawn": "Dawn",
+        "noon": "Noon",
+        "dusk": "Dusk",
+        "midnight": "Midnight"
+      },
+      "ToAnchor": {
+        "advance": "Advance to the next {anchor} ({time})",
+        "retract": "Rewind to the previous {anchor} ({time})"
+      },
+      "Step": {
+        "round": "1 Round",
+        "minute": "1 Minute",
+        "tenMinutes": "10 Minutes",
+        "hour": "1 Hour",
+        "day": "1 Day",
+        "week": "1 Week"
+      },
+      "StepHint": "Hold Ctrl (⌘ on Mac) or right-click a button to rewind instead of advance. Press Enter in the amount field to advance, Ctrl+Enter to rewind.",
+      "Amount": "Amount",
+      "Unit": "Unit",
+      "Units": {
+        "rounds": "rounds",
+        "minutes": "minutes",
+        "hours": "hours",
+        "days": "days",
+        "weeks": "weeks",
+        "months": "months",
+        "years": "years"
+      },
+      "Advance": "Advance",
+      "Rewind": "Rewind",
+      "InvalidAmount": "Enter a positive amount of time.",
+      "OpenCalendar": "Open calendar",
+      "SetDate": "Set date and time",
+      "EditClock": "Edit clock and calendar",
+      "RealtimeStart": "Run in real time",
+      "RealtimeStop": "Stop real time",
+      "RealtimeRunning": "Running in real time"
+    },
+    "SetDate": {
+      "Title": "Set Date",
+      "Now": "Now",
+      "ResetNow": "Reset to the current date",
+      "Year": "Year",
+      "Month": "Month",
+      "Day": "Day",
+      "Time": "Time",
+      "Hour": "Hour",
+      "Minute": "Minute",
+      "Second": "Second",
+      "IntercalaryMonth": "{name} (intercalary)",
+      "NoDays": "This month has no days in that year.",
+      "Same": "No change",
+      "Later": "{duration} later",
+      "Earlier": "{duration} earlier",
+      "Hint": "Setting the date moves this clock forward or backward in time: effects on actors using this clock progress or regress accordingly.",
+      "Submit": "Set",
+      "Cancel": "Cancel",
+      "Missing": "This clock no longer exists."
+    },
+    "Calendar": {
+      "Title": "Calendar",
+      "Missing": "This clock no longer exists.",
+      "NoAccess": "You cannot view this clock's calendar.",
+      "CurrentDate": "Current date and time",
+      "Month": "Month",
+      "Year": "Year",
+      "PrevYear": "Previous year",
+      "PrevMonth": "Previous month",
+      "NextMonth": "Next month",
+      "NextYear": "Next year",
+      "Today": "Today",
+      "TodayHint": "Go to the current date",
+      "IntercalaryMonth": "{name} (intercalary)",
+      "IntercalaryHint": "Intercalary days belong to no week.",
+      "NoDays": "This month has no days in this year.",
+      "More": "+{n} more",
+      "AllDay": "All day",
+      "Now": "Now",
+      "In": "in {duration}",
+      "ThisMonth": "This month",
+      "Upcoming": "Upcoming",
+      "NoEventsDay": "No events on this day.",
+      "NoEventsMonth": "No events this month.",
+      "NoUpcoming": "No upcoming events.",
+      "SetDate": "Set date to this day",
+      "SetDateHint": "Move the clock to this day, keeping the current time of day",
+      "SetDateConfirm": "Move the clock to {date}?",
+      "Later": "That is {duration} later; effects on this clock progress accordingly.",
+      "Earlier": "That is {duration} earlier; effects on this clock regress accordingly.",
+      "AddEvent": "Add event…",
+      "EditEvent": "Edit event",
+      "DeleteEvent": "Delete event",
+      "DeleteConfirm": "Delete the event \"{title}\"? This cannot be undone.",
+      "AnnounceOn": "Announced in chat",
+      "Save": "Save",
+      "Untitled": "New event",
+      "Repeat": {
+        "none": "Does not repeat",
+        "yearly": "Every year",
+        "monthly": "Every month",
+        "weekly": "Every week",
+        "daily": "Every day"
+      },
+      "Visibility": {
+        "gm": "GM only",
+        "players": "Players"
+      },
+      "Field": {
+        "Title": "Title",
+        "Date": "Date",
+        "Day": "Day",
+        "Time": "Time",
+        "Hour": "Hour",
+        "Minute": "Minute",
+        "TimeHint": "Leave the hour empty for an all-day event.",
+        "Repeat": "Repeat",
+        "Visibility": "Visible to",
+        "Announce": "Announce",
+        "AnnounceHint": "Post a chat reminder when the clock reaches this event.",
+        "Color": "Color",
+        "Description": "Description"
+      }
+    },
+    "ManagerApp": {
+      "Title": "Clocks & Calendars",
+      "Empty": "No clocks yet. Create one to get started.",
+      "FooterHint": "Scenes and actors without an assigned clock use the default clock.",
+      "Toolbar": {
+        "New": "New Clock",
+        "Import": "Import",
+        "ImportHint": "Create a clock from an exported JSON file",
+        "Assignments": "Assignments",
+        "AssignmentsHint": "See and change which actors and scenes use which clock"
+      },
+      "Badge": {
+        "Default": "Default",
+        "DefaultHint": "Used by every scene and actor without an assigned clock.",
+        "Linked": "World time",
+        "LinkedHint": "Linked to Foundry's world time, which PF2e and other modules read.",
+        "Hidden": "Hidden",
+        "HiddenHint": "Hidden from players.",
+        "Realtime": "Real-time",
+        "RealtimeHint": "Runs in real time ({rate}× speed)."
+      },
+      "Counts": {
+        "Actors": "Actors",
+        "Scenes": "Scenes",
+        "Unassigned": "+ unassigned",
+        "Hint": "{actors} actor(s) and {scenes} scene(s) are explicitly assigned to this clock.",
+        "UnassignedHint": "As the default clock it is also used by everything without an assigned clock."
+      },
+      "Action": {
+        "SetDefault": "Make default clock",
+        "Link": "Link to world time",
+        "Unlink": "Unlink from world time",
+        "Edit": "Edit clock & calendar",
+        "Calendar": "Calendar view",
+        "SetDate": "Set date & time",
+        "Duplicate": "Duplicate",
+        "MoveUp": "Move up",
+        "MoveDown": "Move down",
+        "Export": "Export as JSON",
+        "Delete": "Delete"
+      },
+      "Link": {
+        "Title": "Link to World Time",
+        "Content": "The linked clock follows Foundry's world time, which PF2e and other modules use. Only one clock can be linked.",
+        "Question": "Link <strong>{name}</strong> to world time? Its displayed date and time do not change.",
+        "Replaces": "<strong>{other}</strong> is currently linked; it will be unlinked and keep its current time."
+      },
+      "Unlink": {
+        "Title": "Unlink from World Time",
+        "Content": "Unlink <strong>{name}</strong> from Foundry's world time? It keeps its current time but no longer follows world time, so PF2e effects on actors using it will be tracked on its own time."
+      },
+      "Delete": {
+        "Title": "Delete Clock",
+        "Content": "Delete <strong>{name}</strong>? This cannot be undone.",
+        "Move": "{actors} actor(s) and {scenes} scene(s) assigned to it will be moved to <strong>{target}</strong>; their effects keep their remaining durations.",
+        "Last": "You cannot delete the last clock.",
+        "Done": "Deleted the clock \"{name}\".",
+        "MoveFailed": "Could not move {name} to another clock. See the console for details."
+      },
+      "Import": {
+        "Done": "Imported the clock \"{name}\".",
+        "Invalid": "That file is not a valid clock export.",
+        "Failed": "The clock could not be imported. See the console for details."
+      },
+      "Calendar": "Calendar",
+      "Failed": "The action failed. See the console for details."
+    },
+    "NewClock": {
+      "Title": "New Clock",
+      "Create": "Create",
+      "DefaultName": "New Clock",
+      "Name": "Name",
+      "Color": "Color",
+      "Source": "Calendar",
+      "SourcePreset": "From a preset",
+      "SourceBuilder": "Quick builder",
+      "SourceCopy": "Copy another clock's calendar",
+      "Preset": "Preset",
+      "CopyFrom": "Clock",
+      "CopyHint": "Only the calendar is copied, not the time, events or settings.",
+      "BuilderHint": "Builds a simple calendar with equal months. Every detail can be changed in the editor afterwards.",
+      "StartDate": "Starting date",
+      "StartDateHint": "Leave blank to use the calendar's default date (the copied clock's current date when copying). Month is 1-based.",
+      "Year": "Year",
+      "Month": "Month",
+      "Day": "Day",
+      "Hour": "Hour",
+      "Link": "Link to world time",
+      "LinkHint": "The linked clock follows Foundry's world time, which PF2e and other modules use. Only one clock can be linked.",
+      "Created": "Created the clock \"{name}\".",
+      "Failed": "The clock could not be created. See the console for details."
+    },
+    "Editor": {
+      "Title": "Edit Clock: {name}",
+      "Tabs": {
+        "general": "General",
+        "time": "Time",
+        "weekdays": "Weekdays",
+        "months": "Months",
+        "years": "Years",
+        "seasons": "Seasons",
+        "moons": "Moons",
+        "format": "Format"
+      },
+      "Field": {
+        "HoursPerDay": "Hours per day",
+        "MinutesPerHour": "Minutes per hour",
+        "SecondsPerMinute": "Seconds per minute",
+        "SecondsPerRound": "Seconds per round",
+        "DaysPerWeek": "Days per week",
+        "WeeksPerMonth": "Weeks per month",
+        "MonthsPerYear": "Months per year"
+      },
+      "General": {
+        "Clock": "Clock",
+        "Name": "Name",
+        "CalendarName": "Calendar name",
+        "Color": "Color",
+        "Icon": "Icon",
+        "IconHint": "A Font Awesome class, e.g. \"fa-solid fa-moon\".",
+        "Description": "Notes",
+        "DescriptionHint": "Only shown to GMs in the manager and editor.",
+        "Visibility": "Players",
+        "Hidden": "Hidden from players",
+        "HiddenHint": "Players never see this clock, even when their characters use it.",
+        "PlayersCanAdvance": "Players can change time",
+        "PlayersDefault": "World default ({value})",
+        "Enabled": "Enabled",
+        "Disabled": "Disabled",
+        "Announce": "Chat announcement",
+        "AnnounceHint": "Post a chat message when this clock's time changes.",
+        "AnnounceNone": "None",
+        "AnnounceGM": "GM only",
+        "AnnounceAll": "Everyone",
+        "AnnounceThreshold": "Minimum change (minutes)",
+        "AnnounceThresholdHint": "Smaller changes are not announced. 0 announces every change.",
+        "Darkness": "Darkness",
+        "DarknessSync": "Sync scene darkness",
+        "DarknessSyncHint": "Scenes on this clock follow its time of day (each scene can override this).",
+        "Realtime": "Real-time",
+        "RealtimeEnabled": "Run in real time",
+        "RealtimeRate": "Speed",
+        "RealtimeRateHint": "Clock seconds per real second (1 = real speed).",
+        "PauseInCombat": "Pause during combat",
+        "PauseInCombatHint": "Also pauses whenever the game is paused.",
+        "Preset": "Calendar preset",
+        "PresetHint": "Replaces the whole calendar (time units, weekdays, months, years, seasons, moons and formats) in this editor. Nothing is saved until you click Save.",
+        "LoadPreset": "Load preset",
+        "LoadPresetTitle": "Load Calendar Preset",
+        "LoadPresetContent": "Replace this clock's calendar with <strong>{preset}</strong>? Your unsaved calendar changes are lost; the clock keeps its current date when saved."
+      },
+      "Time": {
+        "Units": "Time units",
+        "Daylight": "Daylight",
+        "Dawn": "Dawn (hour)",
+        "Dusk": "Dusk (hour)",
+        "AutoHint": "Hours since midnight; decimals allowed. Leave blank for automatic (a quarter and three quarters of the day).",
+        "Variation": "Seasonal variation",
+        "VariationHint": "How much day length changes over the year (0 = never, 0.9 = extreme).",
+        "PeakMonth": "Longest day",
+        "PeakHint": "The day of the year with the most daylight.",
+        "Twilight": "Twilight (hours)",
+        "TwilightHint": "How long darkness takes to fade at dawn and dusk. Blank = automatic.",
+        "Preview": "Preview",
+        "Day": "Day",
+        "Date": "Date",
+        "Midnight": "Midnight",
+        "Noon": "Noon",
+        "Length": "Daylight",
+        "Today": "Today",
+        "Longest": "Longest day",
+        "Shortest": "Shortest day"
+      },
+      "Weekdays": {
+        "Name": "Name",
+        "Abbreviation": "Short",
+        "RestDay": "Rest day",
+        "Add": "Add weekday",
+        "Empty": "A calendar needs at least one weekday.",
+        "Weeks": "Weeks",
+        "FirstWeekday": "Weekday of the first day",
+        "FirstWeekdayHint": "The weekday of the first day of year {year} (continuous weeks only).",
+        "Mode": "Week cycle",
+        "ModeContinuous": "Continuous",
+        "ModeMonth": "Restart each month",
+        "ModeYear": "Restart each year",
+        "ModeContinuousHint": "Weeks run on without interruption across months and years.",
+        "ModeMonthHint": "The first day of every month is the first weekday.",
+        "ModeYearHint": "The first day of every year is the first weekday."
+      },
+      "Months": {
+        "Name": "Name",
+        "Abbreviation": "Short",
+        "Days": "Days",
+        "LeapDays": "Leap days",
+        "LeapDaysPlaceholder": "same",
+        "LeapDaysHint": "Length in leap years. Blank = same as normal years.",
+        "Intercalary": "Intercalary",
+        "IntercalaryHint": "Intercalary days belong to no week: they don't count toward weeks and have no weekday.",
+        "Add": "Add month",
+        "Empty": "A calendar needs at least one month.",
+        "Summary": "Year length",
+        "Normal": "Normal year: {days} days",
+        "Leap": "Leap year: {days} days",
+        "Count": "{months} months, {weeks} days per week",
+        "IntercalaryDays": "{days} intercalary day(s)",
+        "Builder": "Quick builder",
+        "BuilderHint": "Regenerate equal months from a few numbers. Month names are reset.",
+        "BuildWeekdays": "Also regenerate weekdays",
+        "Build": "Regenerate",
+        "BuildTitle": "Regenerate Months",
+        "BuildContent": "Replace all months{weekdays} with {months} generated months of {days} days? Nothing is saved until you click Save.",
+        "BuildContentWeekdays": " and weekdays"
+      },
+      "Years": {
+        "Years": "Years",
+        "YearZero": "Year at the epoch",
+        "YearZeroHint": "The displayed year in which this calendar's time 0 falls. Changing it renumbers every year.",
+        "Era": "Era suffix",
+        "EraHint": "Shown after the year, e.g. \"AR\".",
+        "EraBefore": "Era for years ≤ 0",
+        "EraBeforeHint": "Optional, e.g. \"BCE\". When set, year 0 is shown as 1 and year −1 as 2 with this suffix.",
+        "Leap": "Leap years",
+        "LeapEnabled": "Use leap years",
+        "Interval": "Every N years",
+        "Start": "Starting at year",
+        "Skip": "Except every N years",
+        "Unskip": "Unless every N years",
+        "ZeroHint": "0 = no exception.",
+        "LeapHint": "The Gregorian rule is every 4 years, except every 100, unless every 400, starting at year 0.",
+        "Next": "Next leap years",
+        "Disabled": "Leap years are disabled.",
+        "None": "No leap year in the next {years} years."
+      },
+      "Seasons": {
+        "Name": "Name",
+        "StartMonth": "Starts in",
+        "StartDay": "Day",
+        "Icon": "Icon",
+        "Add": "Add season",
+        "Empty": "No seasons. The {season} token stays empty.",
+        "Hint": "Each season lasts until the next one starts; the last continues into the next year."
+      },
+      "Moons": {
+        "Name": "Name",
+        "Cycle": "Cycle (days)",
+        "Offset": "Offset (days)",
+        "OffsetHint": "Days after the epoch of the first new moon.",
+        "Color": "Color",
+        "Add": "Add moon",
+        "Empty": "No moons.",
+        "Tonight": "Current phases"
+      },
+      "Format": {
+        "Patterns": "Date formats",
+        "Date": "Date",
+        "Intercalary": "Intercalary date",
+        "Short": "Short date",
+        "Tokens": "Tokens",
+        "Preview": "Preview",
+        "NoIntercalary": "This calendar has no intercalary months.",
+        "Token": {
+          "weekday": "Weekday name",
+          "weekdayShort": "Weekday abbreviation",
+          "day": "Day of the month",
+          "dayPad": "Day, zero-padded",
+          "dayOrdinal": "Day as an ordinal (1st, 2nd…)",
+          "month": "Month name",
+          "monthShort": "Month abbreviation",
+          "monthNumber": "Month number",
+          "monthPad": "Month number, zero-padded",
+          "year": "Year",
+          "era": "Era suffix",
+          "season": "Season name"
+        }
+      },
+      "Row": {
+        "MoveUp": "Move up",
+        "MoveDown": "Move down",
+        "Remove": "Remove",
+        "NewWeekday": "Day {n}",
+        "NewMonth": "Month {n}",
+        "NewSeason": "Season {n}",
+        "NewMoon": "Moon {n}"
+      },
+      "Status": {
+        "Now": "Now",
+        "Unsaved": "Unsaved changes",
+        "Errors": "Fix these problems before saving:",
+        "Warnings": "Warnings:"
+      },
+      "Errors": {
+        "hoursPerDay": "Hours per day must be at least 1.",
+        "minutesPerHour": "Minutes per hour must be at least 1.",
+        "secondsPerMinute": "Seconds per minute must be at least 1.",
+        "weekdays": "Add at least one weekday.",
+        "months": "Add at least one month.",
+        "yearLength": "The months of a normal year must have at least one day in total.",
+        "leapYearLength": "The months of a leap year must have at least one day in total.",
+        "unknown": "Invalid calendar ({code})."
+      },
+      "Warnings": {
+        "leapNoEffect": "Leap years are enabled but no month has different leap-year days.",
+        "dawnAfterDusk": "Dawn must be before dusk; automatic daylight is used instead.",
+        "unknown": "Check the calendar ({code})."
+      },
+      "Footer": {
+        "Save": "Save",
+        "Reset": "Reset",
+        "Close": "Close"
+      },
+      "Reset": {
+        "Title": "Discard Changes",
+        "Content": "Discard all unsaved changes to this clock?"
+      },
+      "Saved": "Saved \"{name}\".",
+      "SaveBlocked": "Fix the calendar errors before saving.",
+      "SaveFailed": "The clock could not be saved. See the console for details.",
+      "Deleted": "The clock \"{name}\" was deleted, so its editor was closed.",
+      "Unknown": "That clock no longer exists."
+    }
+  }
+}

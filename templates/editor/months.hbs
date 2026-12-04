@@ -1,0 +1,53 @@
+<section class="tab mc-editor-tab {{tab.cssClass}}" data-group="primary" data-tab="months">
+  <fieldset data-list="months">
+    <legend>{{localize "MULTICLOCK.Editor.Tabs.months"}}</legend>
+    {{#if monthRows.length}}
+    <div class="mc-rows mc-rows-months">
+      <div class="mc-row mc-row-head">
+        <span>{{localize "MULTICLOCK.Editor.Months.Name"}}</span>
+        <span>{{localize "MULTICLOCK.Editor.Months.Abbreviation"}}</span>
+        <span>{{localize "MULTICLOCK.Editor.Months.Days"}}</span>
+        <span data-tooltip="MULTICLOCK.Editor.Months.LeapDaysHint">{{localize "MULTICLOCK.Editor.Months.LeapDays"}} <i class="fa-solid fa-circle-question" inert></i></span>
+        <span class="mc-center" data-tooltip="MULTICLOCK.Editor.Months.IntercalaryHint">{{localize "MULTICLOCK.Editor.Months.Intercalary"}} <i class="fa-solid fa-circle-question" inert></i></span>
+        <span></span>
+      </div>
+      {{#each monthRows}}
+      <div class="mc-row{{#if intercalary}} is-intercalary{{/if}}" data-index="{{index}}">
+        <input type="text" name="calendar.months.{{index}}.name" value="{{name}}" aria-label="{{localize 'MULTICLOCK.Editor.Months.Name'}}">
+        <input type="text" name="calendar.months.{{index}}.abbreviation" value="{{abbreviation}}" aria-label="{{localize 'MULTICLOCK.Editor.Months.Abbreviation'}}">
+        <input type="number" name="calendar.months.{{index}}.days" value="{{days}}" min="0" step="1" aria-label="{{localize 'MULTICLOCK.Editor.Months.Days'}}">
+        <input type="number" name="calendar.months.{{index}}.leapDays" value="{{leapDays}}" min="0" step="1" placeholder="{{localize 'MULTICLOCK.Editor.Months.LeapDaysPlaceholder'}}" aria-label="{{localize 'MULTICLOCK.Editor.Months.LeapDays'}}">
+        <span class="mc-center"><input type="checkbox" name="calendar.months.{{index}}.intercalary" {{checked intercalary}} aria-label="{{localize 'MULTICLOCK.Editor.Months.Intercalary'}}"></span>
+        {{> "modules/pf2e-multiclock-and-calendar/templates/editor/row-controls.hbs"}}
+      </div>
+      {{/each}}
+    </div>
+    {{else}}
+    <p class="mc-empty-note">{{localize "MULTICLOCK.Editor.Months.Empty"}}</p>
+    {{/if}}
+    <button type="button" class="mc-add-row" data-action="addRow"><i class="fa-solid fa-plus" inert></i> {{localize "MULTICLOCK.Editor.Months.Add"}}</button>
+    <p class="hint">{{localize "MULTICLOCK.Editor.Months.IntercalaryHint"}}</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "MULTICLOCK.Editor.Months.Summary"}}</legend>
+    <ul class="mc-summary">
+      <li>{{yearSummary.normal}}</li>
+      {{#if yearSummary.leap}}<li>{{yearSummary.leap}}</li>{{/if}}
+      <li>{{yearSummary.count}}</li>
+      {{#if yearSummary.intercalary}}<li>{{yearSummary.intercalary}}</li>{{/if}}
+    </ul>
+  </fieldset>
+
+  <fieldset class="mc-builder">
+    <legend>{{localize "MULTICLOCK.Editor.Months.Builder"}}</legend>
+    <p class="hint">{{localize "MULTICLOCK.Editor.Months.BuilderHint"}}</p>
+    <div class="mc-grid mc-grid-4">
+      <label>{{localize "MULTICLOCK.Editor.Field.DaysPerWeek"}}<input type="number" name="builder.daysPerWeek" value="{{builder.daysPerWeek}}" min="1" step="1" data-no-refresh></label>
+      <label>{{localize "MULTICLOCK.Editor.Field.WeeksPerMonth"}}<input type="number" name="builder.weeksPerMonth" value="{{builder.weeksPerMonth}}" min="1" step="1" data-no-refresh></label>
+      <label>{{localize "MULTICLOCK.Editor.Field.MonthsPerYear"}}<input type="number" name="builder.monthsPerYear" value="{{builder.monthsPerYear}}" min="1" step="1" data-no-refresh></label>
+      <label class="mc-check-label"><input type="checkbox" name="builder.weekdays" {{checked builder.weekdays}} data-no-refresh> {{localize "MULTICLOCK.Editor.Months.BuildWeekdays"}}</label>
+    </div>
+    <button type="button" class="mc-add-row" data-action="buildMonths"><i class="fa-solid fa-wand-magic-sparkles" inert></i> {{localize "MULTICLOCK.Editor.Months.Build"}}</button>
+  </fieldset>
+</section>

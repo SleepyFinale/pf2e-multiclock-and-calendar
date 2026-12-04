@@ -1,0 +1,103 @@
+<section class="tab mc-editor-tab {{tab.cssClass}}" data-group="primary" data-tab="general">
+  <fieldset>
+    <legend>{{localize "MULTICLOCK.Editor.General.Clock"}}</legend>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.General.Name"}}</label>
+      <div class="form-fields"><input type="text" name="name" value="{{draft.name}}"></div>
+    </div>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.General.CalendarName"}}</label>
+      <div class="form-fields"><input type="text" name="calendar.name" value="{{cal.name}}"></div>
+    </div>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.General.Color"}}</label>
+      <div class="form-fields"><color-picker name="color" value="{{draft.color}}"></color-picker></div>
+    </div>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.General.Icon"}}</label>
+      <div class="form-fields">
+        <span class="mc-icon-preview" style="{{mcColor draft.color}}"><i class="{{iconPreview}}" inert></i></span>
+        <input type="text" name="icon" value="{{draft.icon}}" placeholder="fa-solid fa-clock">
+      </div>
+      <p class="hint">{{localize "MULTICLOCK.Editor.General.IconHint"}}</p>
+    </div>
+    <div class="form-group stacked">
+      <label>{{localize "MULTICLOCK.Editor.General.Description"}}</label>
+      <textarea name="description" rows="3">{{draft.description}}</textarea>
+      <p class="hint">{{localize "MULTICLOCK.Editor.General.DescriptionHint"}}</p>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "MULTICLOCK.Editor.General.Visibility"}}</legend>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.General.Hidden"}}</label>
+      <div class="form-fields"><input type="checkbox" name="hidden" {{checked draft.hidden}}></div>
+      <p class="hint">{{localize "MULTICLOCK.Editor.General.HiddenHint"}}</p>
+    </div>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.General.PlayersCanAdvance"}}</label>
+      <div class="form-fields">
+        <select name="playersCanAdvance">
+          {{#each playersOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.General.Announce"}}</label>
+      <div class="form-fields">
+        <select name="announce">
+          {{#each announceOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </div>
+      <p class="hint">{{localize "MULTICLOCK.Editor.General.AnnounceHint"}}</p>
+    </div>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.General.AnnounceThreshold"}}</label>
+      <div class="form-fields"><input type="number" name="announceMinutes" value="{{draft.announceMinutes}}" min="0" step="any"></div>
+      <p class="hint">{{localize "MULTICLOCK.Editor.General.AnnounceThresholdHint"}}</p>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "MULTICLOCK.Editor.General.Darkness"}}</legend>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.General.DarknessSync"}}</label>
+      <div class="form-fields"><input type="checkbox" name="darknessSync" {{checked draft.darknessSync}}></div>
+      <p class="hint">{{localize "MULTICLOCK.Editor.General.DarknessSyncHint"}}</p>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "MULTICLOCK.Editor.General.Realtime"}}</legend>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.General.RealtimeEnabled"}}</label>
+      <div class="form-fields"><input type="checkbox" name="realtime.enabled" {{checked draft.realtime.enabled}}></div>
+    </div>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.General.RealtimeRate"}}</label>
+      <div class="form-fields"><input type="number" name="realtime.rate" value="{{draft.realtime.rate}}" min="0" step="any"></div>
+      <p class="hint">{{localize "MULTICLOCK.Editor.General.RealtimeRateHint"}}</p>
+    </div>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.General.PauseInCombat"}}</label>
+      <div class="form-fields"><input type="checkbox" name="realtime.pauseInCombat" {{checked draft.realtime.pauseInCombat}}></div>
+      <p class="hint">{{localize "MULTICLOCK.Editor.General.PauseInCombatHint"}}</p>
+    </div>
+  </fieldset>
+
+  {{#if hasPresets}}
+  <fieldset>
+    <legend>{{localize "MULTICLOCK.Editor.General.Preset"}}</legend>
+    <div class="form-group">
+      <div class="form-fields">
+        <select name="presetChoice" data-no-refresh>
+          {{#each presetOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <button type="button" class="mc-inline-button" data-action="loadPreset"><i class="fa-solid fa-file-import" inert></i> {{localize "MULTICLOCK.Editor.General.LoadPreset"}}</button>
+      </div>
+      <p class="hint">{{localize "MULTICLOCK.Editor.General.PresetHint"}}</p>
+    </div>
+  </fieldset>
+  {{/if}}
+</section>

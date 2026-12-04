@@ -1,0 +1,83 @@
+<div class="mc-new-clock">
+  <div class="form-group">
+    <label>{{localize "MULTICLOCK.NewClock.Name"}}</label>
+    <div class="form-fields">
+      <input type="text" name="name" value="{{name}}" required autofocus>
+    </div>
+  </div>
+  <div class="form-group">
+    <label>{{localize "MULTICLOCK.NewClock.Color"}}</label>
+    <div class="form-fields">
+      <color-picker name="color" value="{{color}}"></color-picker>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "MULTICLOCK.NewClock.Source"}}</label>
+    <div class="form-fields">
+      <select name="source">
+        <option value="preset" selected>{{localize "MULTICLOCK.NewClock.SourcePreset"}}</option>
+        <option value="builder">{{localize "MULTICLOCK.NewClock.SourceBuilder"}}</option>
+        {{#if hasClocks}}<option value="copy">{{localize "MULTICLOCK.NewClock.SourceCopy"}}</option>{{/if}}
+      </select>
+    </div>
+  </div>
+
+  <fieldset class="mc-src mc-src-preset">
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.NewClock.Preset"}}</label>
+      <div class="form-fields">
+        <select name="preset">
+          {{#each presets}}<option value="{{id}}" {{#if (eq id @root.defaultPreset)}}selected{{/if}}>{{name}}</option>{{/each}}
+        </select>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="mc-src mc-src-builder">
+    <p class="hint">{{localize "MULTICLOCK.NewClock.BuilderHint"}}</p>
+    <div class="mc-grid-3">
+      <label>{{localize "MULTICLOCK.Editor.Field.HoursPerDay"}}<input type="number" name="builder.hoursPerDay" value="{{builder.hoursPerDay}}" min="1" step="1"></label>
+      <label>{{localize "MULTICLOCK.Editor.Field.MinutesPerHour"}}<input type="number" name="builder.minutesPerHour" value="{{builder.minutesPerHour}}" min="1" step="1"></label>
+      <label>{{localize "MULTICLOCK.Editor.Field.SecondsPerMinute"}}<input type="number" name="builder.secondsPerMinute" value="{{builder.secondsPerMinute}}" min="1" step="1"></label>
+      <label>{{localize "MULTICLOCK.Editor.Field.DaysPerWeek"}}<input type="number" name="builder.daysPerWeek" value="{{builder.daysPerWeek}}" min="1" step="1"></label>
+      <label>{{localize "MULTICLOCK.Editor.Field.WeeksPerMonth"}}<input type="number" name="builder.weeksPerMonth" value="{{builder.weeksPerMonth}}" min="1" step="1"></label>
+      <label>{{localize "MULTICLOCK.Editor.Field.MonthsPerYear"}}<input type="number" name="builder.monthsPerYear" value="{{builder.monthsPerYear}}" min="1" step="1"></label>
+    </div>
+  </fieldset>
+
+  {{#if hasClocks}}
+  <fieldset class="mc-src mc-src-copy">
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.NewClock.CopyFrom"}}</label>
+      <div class="form-fields">
+        <select name="copyFrom">
+          {{#each clocks}}<option value="{{id}}">{{name}}</option>{{/each}}
+        </select>
+      </div>
+      <p class="hint">{{localize "MULTICLOCK.NewClock.CopyHint"}}</p>
+    </div>
+  </fieldset>
+  {{/if}}
+
+  <fieldset>
+    <legend>{{localize "MULTICLOCK.NewClock.StartDate"}}</legend>
+    <div class="mc-grid-4">
+      <label>{{localize "MULTICLOCK.NewClock.Year"}}<input type="number" name="date.year" step="1"></label>
+      <label>{{localize "MULTICLOCK.NewClock.Month"}}<input type="number" name="date.month" min="1" step="1"></label>
+      <label>{{localize "MULTICLOCK.NewClock.Day"}}<input type="number" name="date.day" min="1" step="1"></label>
+      <label>{{localize "MULTICLOCK.NewClock.Hour"}}<input type="number" name="date.hour" min="0" step="1"></label>
+    </div>
+    <p class="hint">{{localize "MULTICLOCK.NewClock.StartDateHint"}}</p>
+  </fieldset>
+
+  {{#if canLink}}
+  <div class="form-group">
+    <label>{{localize "MULTICLOCK.NewClock.Link"}}</label>
+    <div class="form-fields">
+      <input type="checkbox" name="linked">
+    </div>
+    <p class="hint">{{localize "MULTICLOCK.NewClock.LinkHint"}}</p>
+  </div>
+  {{/if}}
+</div>

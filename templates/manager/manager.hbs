@@ -1,0 +1,78 @@
+<div class="mc-manager-body">
+  <header class="mc-toolbar">
+    <button type="button" data-action="newClock">
+      <i class="fa-solid fa-plus" inert></i> {{localize "MULTICLOCK.ManagerApp.Toolbar.New"}}
+    </button>
+    <button type="button" data-action="importClock" data-tooltip="MULTICLOCK.ManagerApp.Toolbar.ImportHint">
+      <i class="fa-solid fa-file-import" inert></i> {{localize "MULTICLOCK.ManagerApp.Toolbar.Import"}}
+    </button>
+    {{#if hasAssignments}}
+    <button type="button" data-action="openAssignments" data-tooltip="MULTICLOCK.ManagerApp.Toolbar.AssignmentsHint">
+      <i class="fa-solid fa-users-between-lines" inert></i> {{localize "MULTICLOCK.ManagerApp.Toolbar.Assignments"}}
+    </button>
+    {{/if}}
+  </header>
+
+  {{#if hasClocks}}
+  <ol class="mc-clock-list">
+    {{#each clocks}}
+    <li class="mc-clock-row{{#if isDefault}} is-default{{/if}}" data-clock-id="{{id}}" style="{{mcColor color}}">
+      <div class="mc-clock-swatch"><i class="{{icon}}" inert></i></div>
+
+      <div class="mc-clock-info">
+        <div class="mc-clock-title">
+          <span class="mc-clock-name">{{name}}</span>
+          {{#if isDefault}}<span class="mc-badge mc-badge-default" data-tooltip="MULTICLOCK.ManagerApp.Badge.DefaultHint"><i class="fa-solid fa-star" inert></i> {{localize "MULTICLOCK.ManagerApp.Badge.Default"}}</span>{{/if}}
+          {{#if linked}}<span class="mc-badge mc-badge-linked" data-tooltip="MULTICLOCK.ManagerApp.Badge.LinkedHint"><i class="fa-solid fa-link" inert></i> {{localize "MULTICLOCK.ManagerApp.Badge.Linked"}}</span>{{/if}}
+          {{#if hidden}}<span class="mc-badge" data-tooltip="MULTICLOCK.ManagerApp.Badge.HiddenHint"><i class="fa-solid fa-eye-slash" inert></i> {{localize "MULTICLOCK.ManagerApp.Badge.Hidden"}}</span>{{/if}}
+          {{#if realtime}}<span class="mc-badge" data-tooltip="{{realtimeHint}}"><i class="fa-solid fa-stopwatch" inert></i> {{localize "MULTICLOCK.ManagerApp.Badge.Realtime"}}</span>{{/if}}
+        </div>
+        <div class="mc-clock-now">
+          <span class="mc-clock-date">{{date}}</span>
+          <span class="mc-clock-time">{{time}}</span>
+        </div>
+        <div class="mc-clock-meta">
+          <span data-tooltip="MULTICLOCK.ManagerApp.Calendar"><i class="fa-solid fa-calendar" inert></i> {{calendarName}}</span>
+          <span data-tooltip="{{countsHint}}">
+            <i class="fa-solid fa-user" inert></i> {{actors}}
+            <i class="fa-solid fa-map" inert></i> {{scenes}}
+            {{#if isDefault}}<em>{{localize "MULTICLOCK.ManagerApp.Counts.Unassigned"}}</em>{{/if}}
+          </span>
+        </div>
+      </div>
+
+      <div class="mc-clock-actions">
+        <div class="mc-action-group">
+          <button type="button" class="icon" data-action="edit" data-tooltip="MULTICLOCK.ManagerApp.Action.Edit" aria-label="{{localize 'MULTICLOCK.ManagerApp.Action.Edit'}}"><i class="fa-solid fa-pen-to-square" inert></i></button>
+          {{#if @root.hasCalendar}}<button type="button" class="icon" data-action="calendar" data-tooltip="MULTICLOCK.ManagerApp.Action.Calendar" aria-label="{{localize 'MULTICLOCK.ManagerApp.Action.Calendar'}}"><i class="fa-solid fa-calendar-days" inert></i></button>{{/if}}
+          {{#if @root.hasSetDate}}<button type="button" class="icon" data-action="setDate" data-tooltip="MULTICLOCK.ManagerApp.Action.SetDate" aria-label="{{localize 'MULTICLOCK.ManagerApp.Action.SetDate'}}"><i class="fa-solid fa-clock-rotate-left" inert></i></button>{{/if}}
+        </div>
+        <div class="mc-action-group">
+          <button type="button" class="icon{{#if isDefault}} active{{/if}}" data-action="setDefault" data-tooltip="MULTICLOCK.ManagerApp.Action.SetDefault" aria-label="{{localize 'MULTICLOCK.ManagerApp.Action.SetDefault'}}" {{disabled isDefault}}><i class="fa-{{#if isDefault}}solid{{else}}regular{{/if}} fa-star" inert></i></button>
+          {{#if linked}}
+          <button type="button" class="icon active" data-action="toggleLink" data-tooltip="MULTICLOCK.ManagerApp.Action.Unlink" aria-label="{{localize 'MULTICLOCK.ManagerApp.Action.Unlink'}}"><i class="fa-solid fa-link-slash" inert></i></button>
+          {{else}}
+          <button type="button" class="icon" data-action="toggleLink" data-tooltip="MULTICLOCK.ManagerApp.Action.Link" aria-label="{{localize 'MULTICLOCK.ManagerApp.Action.Link'}}"><i class="fa-solid fa-link" inert></i></button>
+          {{/if}}
+          <button type="button" class="icon" data-action="duplicate" data-tooltip="MULTICLOCK.ManagerApp.Action.Duplicate" aria-label="{{localize 'MULTICLOCK.ManagerApp.Action.Duplicate'}}"><i class="fa-solid fa-copy" inert></i></button>
+          <button type="button" class="icon" data-action="exportClock" data-tooltip="MULTICLOCK.ManagerApp.Action.Export" aria-label="{{localize 'MULTICLOCK.ManagerApp.Action.Export'}}"><i class="fa-solid fa-file-export" inert></i></button>
+        </div>
+        <div class="mc-action-group">
+          <button type="button" class="icon" data-action="moveUp" data-tooltip="MULTICLOCK.ManagerApp.Action.MoveUp" aria-label="{{localize 'MULTICLOCK.ManagerApp.Action.MoveUp'}}" {{disabled isFirst}}><i class="fa-solid fa-arrow-up" inert></i></button>
+          <button type="button" class="icon" data-action="moveDown" data-tooltip="MULTICLOCK.ManagerApp.Action.MoveDown" aria-label="{{localize 'MULTICLOCK.ManagerApp.Action.MoveDown'}}" {{disabled isLast}}><i class="fa-solid fa-arrow-down" inert></i></button>
+          <button type="button" class="icon mc-danger" data-action="deleteClock" data-tooltip="MULTICLOCK.ManagerApp.Action.Delete" aria-label="{{localize 'MULTICLOCK.ManagerApp.Action.Delete'}}" {{disabled (not canDelete)}}><i class="fa-solid fa-trash" inert></i></button>
+        </div>
+      </div>
+    </li>
+    {{/each}}
+  </ol>
+  {{else}}
+  <div class="mc-empty">
+    <i class="fa-solid fa-clock" inert></i>
+    <p>{{localize "MULTICLOCK.ManagerApp.Empty"}}</p>
+    <button type="button" data-action="newClock"><i class="fa-solid fa-plus" inert></i> {{localize "MULTICLOCK.ManagerApp.Toolbar.New"}}</button>
+  </div>
+  {{/if}}
+
+  <footer class="mc-manager-footer hint">{{localize "MULTICLOCK.ManagerApp.FooterHint"}}</footer>
+</div>

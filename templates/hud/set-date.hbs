@@ -1,0 +1,72 @@
+<div class="mc-set-date-body">
+  {{#if missing}}
+    <p class="mc-warning"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "MULTICLOCK.SetDate.Missing"}}</p>
+  {{else}}
+    <header class="mc-dialog-header" style="{{mcColor clock.color}}">
+      <i class="{{clock.icon}} mc-clock-icon" inert></i>
+      <span class="mc-name">{{clock.name}}</span>
+    </header>
+
+    <div class="form-group mc-now-line">
+      <label>{{localize "MULTICLOCK.SetDate.Now"}}</label>
+      <div class="form-fields">
+        <span class="mc-now-value">{{now}}</span>
+        <button type="button" class="mc-icon-btn" data-action="resetNow" data-tooltip="MULTICLOCK.SetDate.ResetNow" aria-label="{{localize "MULTICLOCK.SetDate.ResetNow"}}">
+          <i class="fa-solid fa-rotate-left" inert></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="{{rootId}}-year">{{localize "MULTICLOCK.SetDate.Year"}}</label>
+      <div class="form-fields">
+        <input type="number" id="{{rootId}}-year" name="year" step="1" value="{{values.year}}" required>
+        {{#if era}}<span class="mc-era">{{era}}</span>{{/if}}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="{{rootId}}-month">{{localize "MULTICLOCK.SetDate.Month"}}</label>
+      <div class="form-fields">
+        <select id="{{rootId}}-month" name="month">
+          {{#each months}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="{{rootId}}-day">{{localize "MULTICLOCK.SetDate.Day"}}</label>
+      <div class="form-fields">
+        {{#if noDays}}
+          <span class="mc-warning">{{localize "MULTICLOCK.SetDate.NoDays"}}</span>
+          <input type="hidden" name="day" value="1">
+        {{else}}
+          <select id="{{rootId}}-day" name="day">
+            {{#each days}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+        {{/if}}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.SetDate.Time"}}</label>
+      <div class="form-fields mc-time-fields">
+        <input type="number" name="hour" min="0" max="{{maxHour}}" step="1" value="{{values.hour}}" aria-label="{{localize "MULTICLOCK.SetDate.Hour"}}" data-tooltip="MULTICLOCK.SetDate.Hour">
+        <span class="mc-sep">:</span>
+        <input type="number" name="minute" min="0" max="{{maxMinute}}" step="1" value="{{values.minute}}" aria-label="{{localize "MULTICLOCK.SetDate.Minute"}}" data-tooltip="MULTICLOCK.SetDate.Minute">
+        <span class="mc-sep">:</span>
+        <input type="number" name="second" min="0" max="{{maxSecond}}" step="1" value="{{values.second}}" aria-label="{{localize "MULTICLOCK.SetDate.Second"}}" data-tooltip="MULTICLOCK.SetDate.Second">
+      </div>
+    </div>
+
+    <div class="mc-preview">
+      <i class="fa-solid fa-arrow-right" inert></i>
+      <div>
+        <div class="mc-preview-date">{{preview.date}}</div>
+        <div class="mc-preview-diff" data-direction="{{preview.direction}}">{{preview.diff}}</div>
+      </div>
+    </div>
+
+    <p class="hint">{{localize "MULTICLOCK.SetDate.Hint"}}</p>
+  {{/if}}
+</div>

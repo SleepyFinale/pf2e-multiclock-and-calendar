@@ -1,0 +1,99 @@
+{
+  "MULTICLOCK": {
+    "Assign": {
+      "Title": "Assign Clock",
+      "TitleOne": "Assign Clock: {name}",
+      "TitleMany": "Assign Clock: {count} documents",
+      "HeaderButton": "Clock",
+      "Menu": "Assign Clock…",
+      "Token": "token",
+      "DefaultOption": "Default clock ({name})",
+      "Keep": "— Keep current —",
+      "Enforcing": "forces its clock on tokens",
+      "MemberCount": "{count} member(s)",
+      "ChipTooltip": "{clock}: {date}, {time}",
+      "ChipClick": "Click to open the calendar.",
+      "ChipClickGM": "Click to change the clock.",
+      "DirectoryTooltip": "Clock: {clock}",
+      "Submit": "Assign",
+      "Legend": "Clock",
+      "Clock": "Clock",
+      "ClockHint": "The default clock follows whatever clock is set as default in the Clock Manager.",
+      "Rebase": "Keep remaining effect durations",
+      "RebaseHint": "Shift the start of timed effects so they keep the time they had left when the actor changes clock.",
+      "Members": "Also assign party members",
+      "MembersHint": "Parties: assign every member of the party to the same clock.",
+      "NoClocks": "There are no clocks yet. Create one in the Clock Manager.",
+      "Option": {
+        "Default": "Default ({value})",
+        "Enabled": "Enabled",
+        "Disabled": "Disabled"
+      },
+      "Reason": {
+        "ForcedByScene": "Forced by scene \"{scene}\"",
+        "Assigned": "Assigned",
+        "Missing": "Assigned clock no longer exists; using the default clock",
+        "FromScene": "From scene \"{scene}\"",
+        "Default": "Default clock"
+      },
+      "Error": {
+        "UnknownClock": "Unknown clock \"{id}\".",
+        "Unsupported": "Clocks can only be assigned to actors, tokens and scenes."
+      },
+      "Notify": {
+        "Assigned": "Assigned {count} document(s) to {clock}.",
+        "Updated": "Clock settings updated.",
+        "NoTargets": "Nothing to assign: select at least one actor, token or scene.",
+        "Moved": "{actor} was moved to the clock \"{clock}\" of scene \"{scene}\".",
+        "MovedConflict": "{actor} was moved to the clock \"{clock}\" of scene \"{scene}\", but also has tokens on {scenes}, which force a different clock. The latest placement wins.",
+        "SceneMoved": "{count} actor(s) on scene \"{scene}\" were moved to the clock \"{clock}\"."
+      }
+    },
+    "Assignments": {
+      "Title": "Clock Assignments",
+      "Tab": { "Actors": "Actors", "Scenes": "Scenes" },
+      "LegendHint": "In use by {actors} actor(s) and {scenes} scene(s)",
+      "OpenManager": "Clock Manager",
+      "Search": "Search by name…",
+      "TypeFilter": "Actor type",
+      "OnlyAssigned": "Only assigned",
+      "SelectAll": "Select all visible",
+      "Selected": "{count} selected",
+      "BulkAssign": "Assign selected to",
+      "Apply": "Apply",
+      "NoMatch": "Nothing matches the filters.",
+      "ClearFilters": "Clear filters",
+      "NoActors": "This world has no actors.",
+      "NoScenes": "This world has no scenes.",
+      "Active": "Active scene",
+      "ActiveShort": "Active",
+      "ViewedBy": "Viewed by {names}",
+      "EnforceNeedsClock": "Only scenes with their own clock can force it on tokens.",
+      "Col": {
+        "Name": "Name",
+        "Type": "Type",
+        "Assigned": "Assigned clock",
+        "Effective": "Uses",
+        "Enforce": "Force on tokens",
+        "Darkness": "Darkness sync"
+      },
+      "Type": {
+        "all": "All types",
+        "character": "Characters",
+        "npc": "NPCs",
+        "party": "Parties",
+        "familiar": "Familiars",
+        "other": "Others"
+      }
+    },
+    "SceneConfig": {
+      "Legend": "Clock",
+      "Clock": "Scene clock",
+      "ClockHint": "The clock this scene follows for darkness, combat time and its tokens.",
+      "Enforce": "Force clock on tokens",
+      "EnforceHint": "Actors placed on this scene as tokens are moved onto the scene's clock; their effects keep their remaining durations. Only applies when the scene has its own clock.",
+      "Darkness": "Sync darkness",
+      "DarknessHint": "Scene darkness follows the time of day of the scene's clock."
+    }
+  }
+}

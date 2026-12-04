@@ -1,0 +1,560 @@
+/* ------------------------------------------------------------------ */
+/*  PF2e Multi-Clock & Calendars — assignment UI                      */
+/*  (sheet chip, directory dots, scene config, assign dialog,         */
+/*   assignments window)                                              */
+/* ------------------------------------------------------------------ */
+
+/* ---------- Shared clock chip ---------- */
+
+.multiclock.mc-assign-dialog .mc-chip,
+.multiclock.mc-assignments .mc-chip {
+  --mc-color: #888;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  max-width: 100%;
+  padding: 0.1em 0.55em 0.1em 0.4em;
+  border: 1px solid color-mix(in srgb, var(--mc-color) 55%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mc-color) 14%, transparent);
+  color: var(--color-text-primary, inherit);
+  font-size: var(--font-size-12, 12px);
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.multiclock.mc-assign-dialog .mc-chip-dot,
+.multiclock.mc-assignments .mc-chip-dot {
+  flex: 0 0 auto;
+  width: 0.65em;
+  height: 0.65em;
+  border-radius: 50%;
+  background: var(--mc-color);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Actor sheet header chip ---------- */
+
+.mc-sheet-chip {
+  --mc-color: #888;
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  max-width: 45%;
+  height: 1.5rem;
+  margin: 0 0.5rem 0 0.25rem;
+  padding: 0 0.55rem 0 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--mc-color) 60%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mc-color) 22%, rgba(0, 0, 0, 0.25));
+  color: var(--color-text-light-highlight, #f0f0e0);
+  font-size: var(--font-size-11, 11px);
+  font-family: var(--font-body, inherit);
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  text-shadow: none;
+}
+
+.mc-sheet-chip:hover {
+  background: color-mix(in srgb, var(--mc-color) 40%, rgba(0, 0, 0, 0.25));
+  text-shadow: none;
+}
+
+.mc-sheet-chip .mc-chip-dot {
+  flex: 0 0 auto;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--mc-color);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+.mc-sheet-chip .mc-chip-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mc-sheet-chip .mc-chip-when {
+  flex: 0 1 auto;
+  min-width: 0;
+  opacity: 0.85;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Directory dots ---------- */
+
+.mc-dir-dot {
+  --mc-color: #888;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-left: 0.4rem;
+  border-radius: 50%;
+  background: var(--mc-color);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+  vertical-align: middle;
+}
+
+/* ---------- Scene configuration ---------- */
+
+.mc-scene-config legend i {
+  margin-right: 0.25rem;
+}
+
+/* ---------- Assign dialog ---------- */
+
+.multiclock.mc-assign-dialog .window-content {
+  gap: 0.5rem;
+}
+
+.multiclock.mc-assign-dialog .mc-assign-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.multiclock.mc-assign-dialog .mc-assign-empty {
+  margin: 0.5rem 0;
+  color: var(--color-text-secondary, inherit);
+}
+
+.multiclock.mc-assign-dialog .mc-assign-targets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.multiclock.mc-assign-dialog .mc-assign-targets.is-many {
+  max-height: 14rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.multiclock.mc-assign-dialog .mc-assign-target {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--color-border, rgba(127, 127, 127, 0.35));
+  border-radius: 6px;
+  background: var(--color-bg-option, rgba(127, 127, 127, 0.08));
+}
+
+.multiclock.mc-assign-dialog .mc-assign-img {
+  width: 2.25rem;
+  height: 2.25rem;
+  object-fit: cover;
+  border: none;
+  border-radius: 4px;
+}
+
+.multiclock.mc-assign-dialog .mc-assign-info {
+  min-width: 0;
+}
+
+.multiclock.mc-assign-dialog .mc-assign-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.multiclock.mc-assign-dialog .mc-assign-sub {
+  display: flex;
+  gap: 0.6rem;
+  color: var(--color-text-secondary, inherit);
+  font-size: var(--font-size-12, 12px);
+}
+
+.multiclock.mc-assign-dialog .mc-assign-effective {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.1rem;
+  max-width: 12rem;
+  min-width: 0;
+}
+
+.multiclock.mc-assign-dialog .mc-assign-reason {
+  color: var(--color-text-secondary, inherit);
+  font-size: var(--font-size-11, 11px);
+  text-align: right;
+}
+
+/* ---------- Assignments window ---------- */
+
+.multiclock.mc-assignments .window-content {
+  padding: 0;
+  overflow: hidden;
+}
+
+.multiclock.mc-assignments .mc-asg-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.multiclock.mc-assignments.is-busy .mc-asg-body {
+  cursor: progress;
+}
+
+.multiclock.mc-assignments.is-busy .mc-asg-table select,
+.multiclock.mc-assignments.is-busy .mc-asg-bulk {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Tabs */
+.multiclock.mc-assignments .mc-asg-tabs {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: 0.25rem;
+  padding: 0.4rem 0.75rem 0;
+  border-bottom: 1px solid var(--color-border, rgba(127, 127, 127, 0.4));
+}
+
+.multiclock.mc-assignments .mc-asg-tab {
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  margin: 0 0 -1px;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  background: none;
+  color: var(--color-text-secondary, inherit);
+  font-size: var(--font-size-14, 14px);
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+.multiclock.mc-assignments .mc-asg-tab:hover {
+  color: var(--color-text-primary, inherit);
+}
+
+.multiclock.mc-assignments .mc-asg-tab.active {
+  border-color: var(--color-border, rgba(127, 127, 127, 0.4));
+  background: var(--color-bg-option, rgba(127, 127, 127, 0.08));
+  color: var(--color-text-primary, inherit);
+  font-weight: 600;
+}
+
+.multiclock.mc-assignments .mc-asg-count {
+  margin-left: 0.25rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: rgba(127, 127, 127, 0.2);
+  font-size: var(--font-size-11, 11px);
+  font-weight: normal;
+}
+
+.multiclock.mc-assignments .mc-asg-legend {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  min-width: 0;
+  padding-bottom: 0.3rem;
+}
+
+.multiclock.mc-assignments .mc-asg-legend .mc-chip {
+  max-width: 10rem;
+}
+
+.multiclock.mc-assignments .mc-chip.is-default i {
+  font-size: 0.75em;
+  opacity: 0.8;
+}
+
+/* Options row & filters */
+.multiclock.mc-assignments .mc-asg-options,
+.multiclock.mc-assignments .mc-asg-filters,
+.multiclock.mc-assignments .mc-asg-bulk {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0.75rem;
+}
+
+.multiclock.mc-assignments .mc-asg-options {
+  border-bottom: 1px solid var(--color-border, rgba(127, 127, 127, 0.25));
+  font-size: var(--font-size-12, 12px);
+}
+
+.multiclock.mc-assignments .mc-asg-manager {
+  flex: 0 0 auto;
+  width: auto;
+  height: 1.75rem;
+  margin-left: auto;
+  padding: 0 0.6rem;
+  font-size: var(--font-size-12, 12px);
+  white-space: nowrap;
+}
+
+.multiclock.mc-assignments .mc-asg-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
+.multiclock.mc-assignments .mc-asg-check input {
+  margin: 0;
+}
+
+.multiclock.mc-assignments .mc-asg-filters input[type="search"] {
+  flex: 1 1 12rem;
+  min-width: 8rem;
+  height: 1.9rem;
+}
+
+.multiclock.mc-assignments .mc-asg-filters select {
+  flex: 0 0 auto;
+  width: auto;
+  height: 1.9rem;
+}
+
+/* Panes */
+.multiclock.mc-assignments .mc-asg-pane {
+  display: none;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.multiclock.mc-assignments .mc-asg-pane.active {
+  display: flex;
+}
+
+.multiclock.mc-assignments .mc-asg-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 0.75rem;
+}
+
+.multiclock.mc-assignments .mc-asg-empty,
+.multiclock.mc-assignments .mc-asg-nomatch {
+  margin: 1rem 0.75rem;
+  color: var(--color-text-secondary, inherit);
+  text-align: center;
+}
+
+.multiclock.mc-assignments .mc-asg-nomatch[hidden] {
+  display: none;
+}
+
+.multiclock.mc-assignments .mc-asg-nomatch a {
+  margin-left: 0.25rem;
+  text-decoration: underline;
+}
+
+/* Table */
+.multiclock.mc-assignments .mc-asg-table {
+  width: 100%;
+  margin: 0;
+  border: none;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: none;
+  font-size: var(--font-size-13, 13px);
+}
+
+.multiclock.mc-assignments .mc-asg-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.35rem 0.4rem;
+  border-bottom: 1px solid var(--color-border, rgba(127, 127, 127, 0.4));
+  background: var(--background, var(--color-bg, var(--color-cool-5, #1c1c22)));
+  color: var(--color-text-secondary, inherit);
+  font-size: var(--font-size-11, 11px);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.multiclock.mc-assignments .mc-asg-table tbody tr {
+  background: none;
+}
+
+.multiclock.mc-assignments .mc-asg-table tbody tr:nth-child(even) {
+  background: var(--color-bg-option, rgba(127, 127, 127, 0.06));
+}
+
+.multiclock.mc-assignments .mc-asg-table tbody tr:hover {
+  background: rgba(127, 127, 127, 0.14);
+}
+
+.multiclock.mc-assignments .mc-asg-table tbody tr[hidden] {
+  display: none;
+}
+
+.multiclock.mc-assignments .mc-asg-table td {
+  padding: 0.2rem 0.4rem;
+  border: none;
+  vertical-align: middle;
+}
+
+.multiclock.mc-assignments .mc-asg-row.is-assigned .mc-col-clock select {
+  font-weight: 600;
+}
+
+.multiclock.mc-assignments .mc-col-check {
+  width: 1.6rem;
+  text-align: center;
+}
+
+.multiclock.mc-assignments .mc-col-check input {
+  margin: 0;
+}
+
+.multiclock.mc-assignments .mc-col-img {
+  width: 2.2rem;
+}
+
+.multiclock.mc-assignments .mc-col-img img {
+  display: block;
+  width: 1.9rem;
+  height: 1.9rem;
+  object-fit: cover;
+  border: none;
+  border-radius: 4px;
+}
+
+.multiclock.mc-assignments .mc-col-img img.mc-asg-thumb {
+  width: 3rem;
+  height: 1.9rem;
+}
+
+.multiclock.mc-assignments .mc-col-name {
+  min-width: 0;
+  max-width: 16rem;
+}
+
+.multiclock.mc-assignments .mc-asg-name {
+  display: block;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.multiclock.mc-assignments .mc-asg-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-text-secondary, inherit);
+  font-size: var(--font-size-11, 11px);
+}
+
+.multiclock.mc-assignments .mc-asg-marker.is-active {
+  color: var(--color-text-primary, inherit);
+  font-weight: 600;
+}
+
+.multiclock.mc-assignments .mc-col-type {
+  color: var(--color-text-secondary, inherit);
+  font-size: var(--font-size-12, 12px);
+  white-space: nowrap;
+}
+
+.multiclock.mc-assignments .mc-col-clock {
+  width: 11rem;
+  white-space: nowrap;
+}
+
+.multiclock.mc-assignments .mc-col-clock select {
+  width: calc(100% - 1.25rem);
+  max-width: 11rem;
+  height: 1.75rem;
+}
+
+.multiclock.mc-assignments .mc-col-tri {
+  width: 8.5rem;
+}
+
+.multiclock.mc-assignments .mc-col-tri select {
+  width: 100%;
+  height: 1.75rem;
+}
+
+.multiclock.mc-assignments .mc-asg-warn {
+  margin-left: 0.2rem;
+  color: var(--color-level-warning, #d8a400);
+}
+
+.multiclock.mc-assignments .mc-col-effective {
+  width: 10rem;
+  white-space: nowrap;
+}
+
+.multiclock.mc-assignments .mc-col-effective .mc-chip {
+  max-width: calc(100% - 1.5rem);
+  vertical-align: middle;
+}
+
+.multiclock.mc-assignments .mc-asg-more {
+  margin-left: 0.3rem;
+  color: var(--color-text-secondary, inherit);
+  opacity: 0.7;
+}
+
+.multiclock.mc-assignments .mc-asg-more:hover {
+  opacity: 1;
+}
+
+/* Bulk footer */
+.multiclock.mc-assignments .mc-asg-bulk {
+  justify-content: flex-end;
+  border-top: 1px solid var(--color-border, rgba(127, 127, 127, 0.4));
+  background: var(--color-bg-option, rgba(127, 127, 127, 0.06));
+}
+
+.multiclock.mc-assignments .mc-asg-selcount {
+  margin-right: auto;
+  color: var(--color-text-secondary, inherit);
+  font-size: var(--font-size-12, 12px);
+}
+
+.multiclock.mc-assignments .mc-asg-bulk label {
+  white-space: nowrap;
+}
+
+.multiclock.mc-assignments .mc-asg-bulk select {
+  width: auto;
+  max-width: 14rem;
+  height: 1.9rem;
+}
+
+.multiclock.mc-assignments .mc-asg-bulk button {
+  flex: 0 0 auto;
+  width: auto;
+  height: 1.9rem;
+  padding: 0 0.8rem;
+  white-space: nowrap;
+}

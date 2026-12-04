@@ -1,0 +1,83 @@
+<div class="mc-assign-body">
+  {{#if empty}}
+  <p class="mc-assign-empty"><i class="fa-solid fa-circle-info" inert></i> {{localize "MULTICLOCK.Assign.Notify.NoTargets"}}</p>
+  {{else}}
+  <ul class="mc-assign-targets{{#if many}} is-many{{/if}}">
+    {{#each targets}}
+    <li class="mc-assign-target" data-uuid="{{uuid}}">
+      <img class="mc-assign-img" src="{{img}}" alt="" loading="lazy">
+      <div class="mc-assign-info">
+        <div class="mc-assign-name">{{name}}</div>
+        <div class="mc-assign-sub">
+          <span>{{typeLabel}}</span>
+          {{#if members}}<span><i class="fa-solid fa-users" inert></i> {{members}}</span>{{/if}}
+        </div>
+      </div>
+      <div class="mc-assign-effective">
+        <span class="mc-chip" style="{{mcColor effective.color}}"><span class="mc-chip-dot"></span>{{effective.name}}</span>
+        <span class="mc-assign-reason">{{reason}}</span>
+      </div>
+    </li>
+    {{/each}}
+  </ul>
+
+  {{#if noClocks}}
+  <p class="notification warning">{{localize "MULTICLOCK.Assign.NoClocks"}}</p>
+  {{/if}}
+
+  <fieldset>
+    <legend>{{localize "MULTICLOCK.Assign.Legend"}}</legend>
+    <div class="form-group">
+      <label for="{{appId}}-clock">{{localize "MULTICLOCK.Assign.Clock"}}</label>
+      <div class="form-fields">
+        <select id="{{appId}}-clock" name="clockId">
+          {{selectOptions clockOptions selected=clockValue}}
+        </select>
+      </div>
+      <p class="hint">{{localize "MULTICLOCK.Assign.ClockHint"}}</p>
+    </div>
+
+    <div class="form-group">
+      <label for="{{appId}}-rebase">{{localize "MULTICLOCK.Assign.Rebase"}}</label>
+      <div class="form-fields">
+        <input type="checkbox" id="{{appId}}-rebase" name="rebase" checked>
+      </div>
+      <p class="hint">{{localize "MULTICLOCK.Assign.RebaseHint"}}</p>
+    </div>
+
+    {{#if hasParty}}
+    <div class="form-group">
+      <label for="{{appId}}-members">{{localize "MULTICLOCK.Assign.Members"}}</label>
+      <div class="form-fields">
+        <input type="checkbox" id="{{appId}}-members" name="members" checked>
+      </div>
+      <p class="hint">{{localize "MULTICLOCK.Assign.MembersHint"}}</p>
+    </div>
+    {{/if}}
+  </fieldset>
+
+  {{#if hasScenes}}
+  <fieldset>
+    <legend>{{localize "MULTICLOCK.SceneConfig.Legend"}}</legend>
+    <div class="form-group">
+      <label for="{{appId}}-enforce">{{localize "MULTICLOCK.SceneConfig.Enforce"}}</label>
+      <div class="form-fields">
+        <select id="{{appId}}-enforce" name="enforce">
+          {{selectOptions enforceOptions selected=enforceValue}}
+        </select>
+      </div>
+      <p class="hint">{{localize "MULTICLOCK.SceneConfig.EnforceHint"}}</p>
+    </div>
+    <div class="form-group">
+      <label for="{{appId}}-darkness">{{localize "MULTICLOCK.SceneConfig.Darkness"}}</label>
+      <div class="form-fields">
+        <select id="{{appId}}-darkness" name="darknessSync">
+          {{selectOptions darknessOptions selected=darknessValue}}
+        </select>
+      </div>
+      <p class="hint">{{localize "MULTICLOCK.SceneConfig.DarknessHint"}}</p>
+    </div>
+  </fieldset>
+  {{/if}}
+  {{/if}}
+</div>

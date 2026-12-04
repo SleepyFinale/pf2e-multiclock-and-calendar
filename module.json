@@ -1,0 +1,57 @@
+{
+  "id": "pf2e-multiclock-and-calendar",
+  "title": "PF2e Multi-Clock & Calendars",
+  "description": "Run several independent clocks and calendars at once — one per party, timeline or plane. Assign actors, scenes and combats to a clock; each clock has its own calendar (hours per day, weekdays, months, leap years, seasons, moons), its own dawn/noon/dusk/midnight, its own darkness sync, and PF2e effect durations that tick only when their own clock moves.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "SleepyFinale",
+      "url": "https://github.com/SleepyFinale"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371",
+    "maximum": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "8.0.0",
+          "verified": "8.7.2"
+        }
+      },
+      {
+        "id": "sf2e",
+        "type": "system"
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/hud.css",
+    "styles/manager.css",
+    "styles/editor.css",
+    "styles/assignment.css",
+    "styles/features.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "socket": true,
+  "url": "https://github.com/SleepyFinale/pf2e-multiclock-and-calendar",
+  "manifest": "https://github.com/SleepyFinale/pf2e-multiclock-and-calendar/releases/latest/download/module.json",
+  "download": "https://github.com/SleepyFinale/pf2e-multiclock-and-calendar/releases/download/v1.0.0/module.zip",
+  "bugs": "https://github.com/SleepyFinale/pf2e-multiclock-and-calendar/issues",
+  "readme": "https://github.com/SleepyFinale/pf2e-multiclock-and-calendar/blob/main/README.md",
+  "license": "LICENSE"
+}
