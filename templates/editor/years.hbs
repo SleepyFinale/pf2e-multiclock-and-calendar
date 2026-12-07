@@ -7,6 +7,16 @@
       <p class="hint">{{localize "MULTICLOCK.Editor.Years.YearZeroHint"}}</p>
     </div>
     <div class="form-group">
+      <label>{{localize "MULTICLOCK.Editor.Years.Direction"}}</label>
+      <div class="form-fields">
+        <select name="calendar.years.direction">
+          <option value="up" {{#if (mcEq cal.years.direction "down")}}{{else}}selected{{/if}}>{{localize "MULTICLOCK.Editor.Years.DirectionUp"}}</option>
+          <option value="down" {{#if (mcEq cal.years.direction "down")}}selected{{/if}}>{{localize "MULTICLOCK.Editor.Years.DirectionDown"}}</option>
+        </select>
+      </div>
+      <p class="hint">{{localize "MULTICLOCK.Editor.Years.DirectionHint"}}</p>
+    </div>
+    <div class="form-group">
       <label>{{localize "MULTICLOCK.Editor.Years.Era"}}</label>
       <div class="form-fields"><input type="text" name="calendar.years.era" value="{{cal.years.era}}"></div>
       <p class="hint">{{localize "MULTICLOCK.Editor.Years.EraHint"}}</p>

@@ -142,7 +142,7 @@ export class CalendarView extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!engine) return;
     const n = engine.config.months.length;
     const index = this.#month + delta;
-    this.#year += Math.floor(index / n);
+    this.#year = engine.shiftYear(this.#year, Math.floor(index / n));
     this.#month = ((index % n) + n) % n;
   }
 
@@ -427,12 +427,12 @@ export class CalendarView extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static #onPrevYear() {
-    this.#year -= 1;
+    this.#year = this.engine ? this.engine.shiftYear(this.#year, -1) : this.#year - 1;
     this.render();
   }
 
   static #onNextYear() {
-    this.#year += 1;
+    this.#year = this.engine ? this.engine.shiftYear(this.#year, 1) : this.#year + 1;
     this.render();
   }
 

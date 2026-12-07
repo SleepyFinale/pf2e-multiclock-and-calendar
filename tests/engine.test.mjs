@@ -234,4 +234,99 @@ test("events: yearly, monthly, weekly, none", () => {
   eq(eventsOnDay([ev({ visibility: "gm" })], e, day(2025, 1, 28), { includeGM: false }).length, 0);
 });
 
+/* ---------- Years counting down (like BC) ---------- */
+
+const bcCal = foundryLikeClone(getPreset("gregorian").calendar);
+bcCal.years = { yearZero: 500, era: "BC", eraBefore: "AD", direction: "down" };
+const bc = new CalendarEngine(bcCal);
+
+function foundryLikeClone(o) { return JSON.parse(JSON.stringify(o)); }
+
+test("count-down: normalize keeps direction, defaults to up", () => {
+  eq(bc.config.years.direction, "down");
+  eq(greg.config.years.direction, "up");
+  eq(new CalendarEngine({ years: { direction: "sideways" } }).config.years.direction, "up");
+  eq(bc.yearStep, -1);
+  eq(greg.yearStep, 1);
+});
+
+test("count-down: epoch is the start of yearZero and years go down as time passes", () => {
+  eq(bc.timeToComponents(0).year, 500);
+  const next = bc.timeToComponents(bc.daysInYear(500) * 86400);
+  eq([next.year, next.month, next.day], [499, 0, 1]);
+  const prev = bc.timeToComponents(-1);
+  eq([prev.year, prev.month, prev.day], [501, 11, 31]);
+});
+
+test("count-down: round trip components ↔ time across many years", () => {
+  for (let d = -3000; d < 3000; d += 7) {
+    const c = bc.timeToComponents(d * 86400 + 3600);
+    const t = bc.componentsToTime({ year: c.year, month: c.month, day: c.day, hour: c.hour });
+    eq(t, d * 86400 + 3600, `day ${d}`);
+  }
+});
+
+test("count-down: time is continuous and weekdays keep cycling across year ends", () => {
+  let prev = bc.timeToComponents(-5000 * 86400);
+  for (let d = -4999; d < 5000; d++) {
+    const c = bc.timeToComponents(d * 86400);
+    eq(c.weekday, (prev.weekday + 1) % 7, `weekday at day ${d}`);
+    if (c.year !== prev.year) {
+      eq(c.year, prev.year - 1, "year goes down by one");
+      eq([c.month, c.day, prev.month, prev.day], [0, 1, 11, 31]);
+    } else {
+      eq(c.dayOfYear, prev.dayOfYear + 1);
+    }
+    prev = c;
+  }
+});
+
+test("count-down: leap years use the displayed year numbers", () => {
+  eq(bc.isLeapYear(496), true);
+  eq(bc.isLeapYear(500), false, "every 100 except every 400");
+  eq(bc.isLeapYear(400), true);
+  eq(bc.daysInYear(496), 366);
+  const feb29 = bc.componentsToTime({ year: 496, month: 1, day: 29 });
+  const c = bc.timeToComponents(feb29);
+  eq([c.year, c.month, c.day, c.leap], [496, 1, 29, true]);
+  // Year lengths are consistent with the time between year starts
+  for (const y of [503, 500, 497, 496, 401, 400, 4, 1, 0, -3]) {
+    const len = (bc.componentsToTime({ year: bc.shiftYear(y) }) - bc.componentsToTime({ year: y })) / 86400;
+    eq(len, bc.daysInYear(y), `length of ${y}`);
+  }
+});
+
+test("count-down: add() years and months move forward in time", () => {
+  const t = bc.componentsToTime({ year: 500, month: 10, day: 15, hour: 6 });
+  const a = bc.timeToComponents(bc.add(t, { years: 1 }));
+  eq([a.year, a.month, a.day, a.hour], [499, 10, 15, 6]);
+  const b = bc.timeToComponents(bc.add(t, { months: 3 }));
+  eq([b.year, b.month, b.day], [499, 1, 15]);
+  const r = bc.timeToComponents(bc.add(t, { months: -11 }));
+  eq([r.year, r.month], [501, 11]);
+  eq(bc.shiftYear(500, 2), 498);
+  eq(bc.shiftYear(500, -2), 502);
+  eq(bc.indexOfYear(bc.yearOfIndex(37)), 37);
+});
+
+test("count-down: past year 1 the other era counts up", () => {
+  eq(bc.formatYear(1), { year: "1", era: "BC" });
+  eq(bc.formatYear(0), { year: "1", era: "AD" });
+  eq(bc.formatYear(-24), { year: "25", era: "AD" });
+  const t = bc.componentsToTime({ year: 1, month: 11, day: 31, hour: 23 });
+  eq(bc.timeToComponents(t + 3600).year, 0);
+  eq(bc.formatDate(t + 3600).endsWith("1 AD"), true, bc.formatDate(t + 3600));
+});
+
+test("count-down: monthGrid and events work", () => {
+  const g = bc.monthGrid(496, 1);
+  eq(g.days.length, 29);
+  const ev = { id: "x", title: "t", year: 500, month: 2, day: 1, hour: null, minute: 0, repeat: "yearly", visibility: "gm" };
+  const day = (y, m, d) => bc.timeToComponents(bc.componentsToTime({ year: y, month: m, day: d }));
+  eq(eventOccursOn(ev, bc, day(499, 2, 1)), true, "a later year (smaller number)");
+  eq(eventOccursOn(ev, bc, day(501, 2, 1)), false, "before the event's first year");
+  const n = nextOccurrence(ev, bc, bc.componentsToTime({ year: 500, month: 5, day: 1 }));
+  eq(bc.timeToComponents(n).year, 499);
+});
+
 export default results;

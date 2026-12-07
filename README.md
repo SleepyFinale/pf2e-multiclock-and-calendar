@@ -22,6 +22,7 @@ Built for **Foundry VTT V14** and **Pathfinder 2e (Remaster) 8.x**. Starfinder 2
   - Intercalary days, i.e. festival days that sit outside the week.
   - Leap-year rules, up to the full Gregorian 4/100/400 rule.
   - Year numbering and era labels, such as "AR", or "BCE" for years before 1.
+  - Years that count **up** or **down** as time passes. With "down", a party in 502 BC moves to 501 BC, then 500 BC. Set it on the Years tab of the editor, or tick "Years count down" when you create a clock. Past year 1, an optional second era label counts up again, for example "BC" then "AD". Switching an existing clock keeps its current date, and moves its events so they stay the same number of years in the past or future.
   - Seasons and moons with phases.
   - Date format patterns.
 - **Quick builder.** Type in "N days per week × W weeks per month × M months per year" and the months and weekdays are generated for you.

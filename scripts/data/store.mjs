@@ -382,12 +382,21 @@ export class ClockStore {
     if (!this.has(id)) throw new Error(`Unknown clock ${id}`);
     if (this.#shouldForward()) return this.#forward("setCalendar", [id, calendar, { keepDate }]);
     const newTime = this.previewCalendarTime(id, calendar, { keepDate });
+    // When the years switch between counting up and down, the current year stays put; move every
+    // event year to the other side of it so events keep their place in time (5 years ago stays 5 years ago).
+    const oldEngine = this.engine(id);
+    const flipAround = (keepDate && oldEngine && oldEngine.yearStep !== new CalendarEngine(calendar).yearStep)
+      ? oldEngine.timeToComponents(this.getTime(id)).year
+      : null;
     await this.#enqueue(() => {
       this.#pendingMeta.set(id, { reason: "calendar", userId: game.user.id });
       return this.#write(clocks => {
         const cur = clocks[id];
         if (!cur) return;
         cur.calendar = calendar;
+        if (flipAround !== null && Array.isArray(cur.events)) {
+          cur.events = cur.events.map(e => (Number.isFinite(e?.year) ? { ...e, year: (2 * flipAround) - e.year } : e));
+        }
         if (cur.linked) cur.offset = newTime - game.time.worldTime;
         else cur.time = newTime;
       });

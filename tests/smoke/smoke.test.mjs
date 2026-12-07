@@ -149,6 +149,30 @@ await test("setCalendar keeps the date", async () => {
   eq([after.year, after.month, after.day], [before.year, before.month, before.day]);
 });
 
+await test("switching a clock's years to count down keeps its date; advancing a year goes down", async () => {
+  const before = api.snapshot(B).components;
+  const aBefore = api.getTime(A);
+  const ev = await api.addEvent(B, { title: "Five years ago", year: before.year - 5, month: before.month, day: 1, repeat: "none" });
+  const evId = ev?.id ?? api.getClock(B).events.at(-1).id;
+  const evYear = () => api.getClock(B).events.find(e => e.id === evId).year;
+  const cal = structuredClone(api.getClock(B).calendar);
+  cal.years = { ...cal.years, direction: "down" };
+  await api.setCalendar(B, cal);
+  const after = api.snapshot(B).components;
+  eq([after.year, after.month, after.day, after.hour], [before.year, before.month, before.day, before.hour]);
+  eq(evYear(), before.year + 5, "event still 5 years in the past");
+  await api.advance(B, { years: 1 });
+  const later = api.snapshot(B).components;
+  eq([later.year, later.month, later.day], [before.year - 1, before.month, before.day]);
+  eq(api.getTime(A), aBefore, "other clock untouched");
+  // Switch back so later tests see a normal calendar
+  cal.years = { ...cal.years, direction: "up" };
+  await api.setCalendar(B, cal);
+  eq(api.snapshot(B).components.year, before.year - 1);
+  eq(evYear(), before.year - 7, "event now 6 years in the past");
+  await api.removeEvent(B, evId);
+});
+
 await test("snapshot fields present", async () => {
   const s = api.snapshot(B);
   for (const k of ["date", "clock", "period", "darkness", "moons", "daylight", "season"]) ok(k in s, k);

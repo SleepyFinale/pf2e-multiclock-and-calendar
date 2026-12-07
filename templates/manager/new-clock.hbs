@@ -69,6 +69,11 @@
       <label>{{localize "MULTICLOCK.NewClock.Hour"}}<input type="number" name="date.hour" min="0" step="1"></label>
     </div>
     <p class="hint">{{localize "MULTICLOCK.NewClock.StartDateHint"}}</p>
+    <div class="form-group">
+      <label>{{localize "MULTICLOCK.NewClock.CountDown"}}</label>
+      <div class="form-fields"><input type="checkbox" name="countDown"></div>
+      <p class="hint">{{localize "MULTICLOCK.NewClock.CountDownHint"}}</p>
+    </div>
   </fieldset>
 
   {{#if canLink}}

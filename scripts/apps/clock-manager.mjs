@@ -428,6 +428,9 @@ export async function openNewClockDialog(api = getApi()) {
     baseDate = preset.defaultDate ?? null;
   }
 
+  // Years counting down (like BC); a copied calendar keeps its own direction unless this is ticked
+  if (data.countDown) calendar = { ...calendar, years: { ...(calendar.years ?? {}), direction: "down" } };
+
   // Start date: blank fields fall back to the base date
   const d = data.date ?? {};
   const year = intOrNull(d.year);
@@ -445,6 +448,15 @@ export async function openNewClockDialog(api = getApi()) {
     if (year !== null || month !== null) date.minute = 0;
     const maxDay = Math.max(1, engine.daysInMonth(date.year, date.month));
     date.day = Math.min(Math.max(date.day ?? 1, 1), maxDay);
+  }
+
+  // A count-down calendar starting at year 1 would run straight into 0, −1, … : ask for a real start year
+  if (data.countDown) {
+    const startYear = date?.year ?? baseDate?.year ?? calendar.years?.yearZero ?? 1;
+    if (startYear <= 1 && !calendar.years?.eraBefore) {
+      ui.notifications.warn(loc("MULTICLOCK.NewClock.CountDownYear"));
+      return null;
+    }
   }
 
   const name = String(data.name ?? "").trim() || calendar.name || loc("MULTICLOCK.NewClock.DefaultName");

@@ -41,6 +41,7 @@ lang/en.json                  (built by merging lang/parts/*.json — see tools/
 `ClockEvent`: `{ id, title, description, year, month (0-based), day (1-based), hour|null, minute, repeat: "none"|"yearly"|"monthly"|"weekly"|"daily", visibility: "gm"|"players", announce, color }`
 
 Calendar definition (see `normalizeCalendar` in `calendar/engine.mjs`):
+
 ```text
 { name,
   time: { hoursPerDay, minutesPerHour, secondsPerMinute, secondsPerRound },
@@ -55,6 +56,7 @@ Calendar definition (see `normalizeCalendar` in `calendar/engine.mjs`):
   format:   { date, intercalaryDate, short }   // tokens: {weekday} {weekdayShort} {day} {dayPad} {dayOrdinal} {month} {monthShort} {monthNumber} {monthPad} {year} {era} {season} {hour} {minute} {second} {ampm}
 }
 ```
+
 `normalizeCalendar` accepts arrays given as objects keyed "0","1",… (what `foundry.utils.expandObject(formData.object)` produces), so form handlers can pass expanded form data straight in.
 
 Flags (`flags["pf2e-multiclock-and-calendar"]`):
@@ -70,7 +72,9 @@ Flags (`flags["pf2e-multiclock-and-calendar"]`):
 `daysInMonth(year, month)`, `daysInYear(year)`, `isLeapYear(year)`, `daylight(comps|t)` → `{midnight, dawn, noon, dusk, twilight}` (seconds of day),
 `diffToTimeOfDay(t, "dawn"|"noon"|"dusk"|"midnight", "advance"|"retract")`, `darknessAt(t)` (0–1), `periodOfDay(t)` → "night"|"dawn"|"morning"|"noon"|"afternoon"|"dusk",
 `moonPhases(t)` → `[{name, color, fraction, index, key, icon, label}]`, `season(comps|t)`, `formatDate(t)`, `formatShortDate(t)`, `formatTime(t, {convention, seconds})`,
+`yearOfIndex(i)`, `indexOfYear(year)`, `shiftYear(year, count)` (the year `count` years later in time), `yearStep` (+1, or −1 when `years.direction` is "down"),
 `formatDuration(seconds)`, `monthGrid(year, month)` → `{year, month, name, intercalary, leading, days: [{day, time, weekday, isRestDay, moons}], weekdays}`.
+Every `year` in components, inputs, events and leap rules is the **displayed** year. Only `yearIndex` is guaranteed to grow with time: never use `year + 1` for "next year", use `shiftYear`.
 Properties: `config` (normalized calendar), `secondsPerMinute/Hour/Day/Week/Round`, `hoursPerDay`, `daysPerWeek`, `errors`, `warnings`.
 
 ## Store (`api.store`)
@@ -102,6 +106,7 @@ GM-only side effects (darkness, chat, reminders, realtime ticks) must check `gam
 ## App registration contract
 
 Every app module exports `registerX(api)` that fills `api.apps`:
+
 | file | export | api.apps entries |
 | --- | --- | --- |
 | apps/clock-hud.mjs | `registerHud(api)`, `ClockHud` | `openHud()`, `toggleHud()`, `renderHud()` (+ scene control tool, auto-open) |
@@ -111,6 +116,7 @@ Every app module exports `registerX(api)` that fills `api.apps`:
 | apps/calendar-editor.mjs | `registerEditor(api)`, `CalendarEditor` | `openEditor(clockId)` |
 | apps/assign-dialog.mjs | `registerAssignDialog(api)`, `AssignClockDialog` | `openAssign(document)` |
 | apps/assignments.mjs | `registerAssignments(api)`, `AssignmentsApp` | `openAssignments()` |
+
 Integrations/features export `installX(api)` and are called during `init` (use `Hooks.once("ready")` inside when needed).
 
 ## Time-isolation design (why the parties don't affect each other)

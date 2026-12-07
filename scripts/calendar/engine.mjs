@@ -10,7 +10,8 @@
  * Conventions:
  *  - `time` may be negative (before the epoch). All divisions are floored.
  *  - Month and weekday indices are 0-based. `day` (day of month) is 1-based; `dayOfMonth` is 0-based.
- *  - `year` is the displayed year (yearIndex + yearZero).
+ *  - `year` is the displayed year: yearZero + yearIndex, or yearZero − yearIndex when the calendar's
+ *    years count down (`years.direction: "down"`, like years BC). `yearIndex` always grows with time.
  */
 
 /* -------------------------------------------- */
@@ -130,7 +131,7 @@ export const DEFAULT_CALENDAR = Object.freeze({
     { name: "December", abbreviation: "Dec", days: 31, leapDays: null, intercalary: false },
   ],
   leapYear: { enabled: true, interval: 4, start: 0, skipInterval: 100, unskipInterval: 400 },
-  years: { yearZero: 2000, era: "", eraBefore: "", },
+  years: { yearZero: 2000, era: "", eraBefore: "", direction: "up" },
   weeks: { firstWeekday: 5, mode: "continuous" },
   seasons: [
     { name: "Spring", month: 2, day: 20, icon: "fa-solid fa-seedling" },
@@ -232,6 +233,7 @@ export function normalizeCalendar(input = {}) {
     yearZero: toInt(y.yearZero, 0),
     era: str(y.era, "").trim(),
     eraBefore: str(y.eraBefore, "").trim(),
+    direction: (y.direction === "down") ? "down" : "up",
   };
 
   const w = src.weeks ?? {};
@@ -327,6 +329,8 @@ export class CalendarEngine {
     this.secondsPerRound = c.time.secondsPerRound;
     this.hoursPerDay = c.time.hoursPerDay;
     this.daysPerWeek = c.weekdays.length;
+    /** +1 when displayed years grow as time passes, −1 when they count down */
+    this.yearStep = (c.years.direction === "down") ? -1 : 1;
     this.secondsPerWeek = this.daysPerWeek * this.secondsPerDay;
 
     this.normalYearDays = c.months.reduce((s, m) => s + m.days, 0);
@@ -391,16 +395,44 @@ export class CalendarEngine {
     return this.isLeapYear(year) ? (m.leapDays ?? m.days) : m.days;
   }
 
+  /* -------------------------------------------- */
+  /*  Year numbering                              */
+  /* -------------------------------------------- */
+
+  /** Displayed year of the year `yearIndex` years after the epoch year (negative = before) */
+  yearOfIndex(yearIndex) {
+    return this.config.years.yearZero + (this.yearStep * yearIndex);
+  }
+
+  /** Inverse of yearOfIndex: how many years after the epoch year a displayed year comes */
+  indexOfYear(year) {
+    return this.yearStep * (year - this.config.years.yearZero);
+  }
+
+  /**
+   * The displayed year `count` years later in time (earlier when negative). In a calendar whose years
+   * count down, the year after 500 is 499.
+   */
+  shiftYear(year, count = 1) {
+    return year + (this.yearStep * count);
+  }
+
+  /** Leap years among the first `yearIndex` years from the epoch (negative for years before it) */
+  #leapYearsBeforeIndex(yearIndex) {
+    const y0 = this.config.years.yearZero;
+    if (this.yearStep > 0) return this.countLeapYears(y0, y0 + yearIndex);
+    // Counting down: indices [0, yearIndex) are displayed years (y0 − yearIndex, y0]
+    return this.countLeapYears(y0 - yearIndex + 1, y0 + 1);
+  }
+
   /** Days from the epoch (start of yearZero) to the first day of yearIndex. Negative for years before the epoch. */
   daysBeforeYearIndex(yearIndex) {
-    const y0 = this.config.years.yearZero;
-    return (yearIndex * this.normalYearDays) + (this.leapExtra * this.countLeapYears(y0, y0 + yearIndex));
+    return (yearIndex * this.normalYearDays) + (this.leapExtra * this.#leapYearsBeforeIndex(yearIndex));
   }
 
   /** Non-intercalary (weekday-advancing) days from the epoch to the first day of yearIndex. */
   #countedDaysBeforeYearIndex(yearIndex) {
-    const y0 = this.config.years.yearZero;
-    const leaps = this.countLeapYears(y0, y0 + yearIndex);
+    const leaps = this.#leapYearsBeforeIndex(yearIndex);
     const all = (yearIndex * this.normalYearDays) + (this.leapExtra * leaps);
     const inter = (yearIndex * this.normalIntercalary) + (this.intercalaryLeapExtra * leaps);
     return all - inter;
@@ -434,7 +466,7 @@ export class CalendarEngine {
     const second = secondsOfDay % this.secondsPerMinute;
 
     const { yearIndex, dayOfYear } = this.#yearFromDays(totalDays);
-    const year = yearIndex + c.years.yearZero;
+    const year = this.yearOfIndex(yearIndex);
     const leap = this.isLeapYear(year);
 
     let month = 0;
@@ -486,7 +518,7 @@ export class CalendarEngine {
     const c = this.config;
     year = toInt(year, c.years.yearZero);
     month = Math.min(c.months.length - 1, Math.max(0, toInt(month, 0)));
-    const yearIndex = year - c.years.yearZero;
+    const yearIndex = this.indexOfYear(year);
     let days = this.daysBeforeYearIndex(yearIndex);
     const leap = this.isLeapYear(year);
     for (let i = 0; i < month; i++) days += leap ? (c.months[i].leapDays ?? c.months[i].days) : c.months[i].days;
@@ -512,7 +544,7 @@ export class CalendarEngine {
       const c = this.timeToComponents(t);
       const nMonths = this.config.months.length;
       let mIndex = c.month + toInt(months, 0);
-      let y = c.year + toInt(years, 0) + Math.floor(mIndex / nMonths);
+      const y = this.yearOfIndex(c.yearIndex + toInt(years, 0) + Math.floor(mIndex / nMonths));
       mIndex = mod(mIndex, nMonths);
       const day = Math.min(c.day, Math.max(1, this.daysInMonth(y, mIndex)));
       t = this.componentsToTime({ year: y, month: mIndex, day }) + c.secondsOfDay;

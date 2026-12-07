@@ -395,6 +395,7 @@ export class CalendarEditor extends HandlebarsApplicationMixin(ApplicationV2) {
       yearZero: int(y.yearZero, py.yearZero ?? 0),
       era: ("era" in y) ? str(y.era).trim() : (py.era ?? ""),
       eraBefore: ("eraBefore" in y) ? str(y.eraBefore).trim() : (py.eraBefore ?? ""),
+      direction: ("direction" in y) ? (y.direction === "down" ? "down" : "up") : (py.direction ?? "up"),
     };
 
     const w = src.weeks ?? {};
@@ -693,7 +694,8 @@ export class CalendarEditor extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!ly.enabled) return { enabled: false, years: [], none: "" };
     const years = [];
     const span = 20000;
-    for (let y = fromYear; y < fromYear + span && years.length < 8; y++) {
+    // Upcoming years in time order (displayed years go down in a calendar that counts down)
+    for (let i = 0, y = fromYear; i < span && years.length < 8; i++, y = engine.shiftYear(y)) {
       if (engine.isLeapYear(y)) {
         const { year, era } = engine.formatYear(y);
         years.push({ year: era ? `${year} ${era}` : year, current: y === fromYear });
@@ -705,7 +707,7 @@ export class CalendarEditor extends HandlebarsApplicationMixin(ApplicationV2) {
   /** Formatted first intercalary day of `year`, or "" if the calendar has none */
   #intercalaryPreview(engine, year, convention) {
     const months = engine.config.months;
-    for (const y of [year, year + 1, year + 2, year + 3, year + 4]) {
+    for (const y of [0, 1, 2, 3, 4].map(n => engine.shiftYear(year, n))) {
       for (let i = 0; i < months.length; i++) {
         if (!months[i].intercalary || engine.daysInMonth(y, i) < 1) continue;
         return engine.formatDate(engine.componentsToTime({ year: y, month: i, day: 1 }), { convention });

@@ -8,6 +8,7 @@ First release:
 - Clocks can be assigned to actors, party members, scenes, tokens and combats. A scene can force its clock onto the tokens placed on it.
 - PF2e effect durations tick on their actor's own clock. Moving an actor to another clock keeps the remaining durations.
 - Clock window: per-clock controls, jumps to dawn/noon/dusk/midnight, a Set Date dialog and a compact mode.
+- Years can count up or down as time passes (for example 502 BC → 501 BC), with an optional second era label after year 1.
 - Calendar view with events and chat reminders.
 - Clock Manager, calendar editor and Assignments window.
 - Optional per-clock features: scene darkness sync, chat announcements and real-time mode.
