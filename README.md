@@ -64,7 +64,7 @@ Built for **Foundry VTT V14** and **Pathfinder 2e (Remaster) 8.x**. Starfinder 2
 - **What everything else uses** (anything without its own assignment):
   - Unassigned actors and scenes use the **default clock**.
   - Unlinked NPC tokens use their scene's clock.
-- **Clock chip.** Sheets show a small chip with the actor's clock and current date.
+- **Seeing who is on which clock.** GMs can use the **Clock** button in a sheet's header, or open the **Assignments** window for everyone at once. Scenes on a non-default clock show a small coloured dot in the Scenes sidebar.
 
 ### PF2e integration
 

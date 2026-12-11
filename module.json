@@ -2,7 +2,7 @@
   "id": "pf2e-multiclock-and-calendar",
   "title": "PF2e Multi-Clock & Calendars",
   "description": "Run several independent clocks and calendars at once — one per party, timeline or plane. Assign actors, scenes and combats to a clock; each clock has its own calendar (hours per day, weekdays, months, leap years, seasons, moons), its own dawn/noon/dusk/midnight, its own darkness sync, and PF2e effect durations that tick only when their own clock moves.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "authors": [
     {
       "name": "SleepyFinale",

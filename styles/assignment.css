@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------------ */
 /*  PF2e Multi-Clock & Calendars — assignment UI                      */
-/*  (sheet chip, directory dots, scene config, assign dialog,         */
+/*  (scene directory dots, scene config, assign dialog,               */
 /*   assignments window)                                              */
 /* ------------------------------------------------------------------ */
 
@@ -35,63 +35,7 @@
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
 }
 
-/* ---------- Actor sheet header chip ---------- */
-
-.mc-sheet-chip {
-  --mc-color: #888;
-  display: inline-flex;
-  flex: 0 1 auto;
-  align-items: center;
-  gap: 0.35rem;
-  min-width: 0;
-  max-width: 45%;
-  height: 1.5rem;
-  margin: 0 0.5rem 0 0.25rem;
-  padding: 0 0.55rem 0 0.4rem;
-  border: 1px solid color-mix(in srgb, var(--mc-color) 60%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--mc-color) 22%, rgba(0, 0, 0, 0.25));
-  color: var(--color-text-light-highlight, #f0f0e0);
-  font-size: var(--font-size-11, 11px);
-  font-family: var(--font-body, inherit);
-  line-height: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  cursor: pointer;
-  text-shadow: none;
-}
-
-.mc-sheet-chip:hover {
-  background: color-mix(in srgb, var(--mc-color) 40%, rgba(0, 0, 0, 0.25));
-  text-shadow: none;
-}
-
-.mc-sheet-chip .mc-chip-dot {
-  flex: 0 0 auto;
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: var(--mc-color);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
-}
-
-.mc-sheet-chip .mc-chip-name {
-  flex: 0 1 auto;
-  min-width: 0;
-  font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.mc-sheet-chip .mc-chip-when {
-  flex: 0 1 auto;
-  min-width: 0;
-  opacity: 0.85;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* ---------- Directory dots ---------- */
+/* ---------- Scene directory dots ---------- */
 
 .mc-dir-dot {
   --mc-color: #888;

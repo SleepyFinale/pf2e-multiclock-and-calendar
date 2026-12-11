@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Removed the clock chip from actor sheet headers. It took up a lot of space and hid the sheet's name on narrow sheets.
+- Removed the coloured clock dots from the Actors sidebar. Scenes still show them.
+
 ## 1.0.0
 
 First release:

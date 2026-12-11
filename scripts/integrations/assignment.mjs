@@ -3,7 +3,7 @@
  *  - assignClock(): the single write path for actor and scene clock flags (rebases effect durations)
  *  - Token forcing: tokens placed on an enforcing scene move their actor onto the scene's clock
  *  - Robustness: flag changes made elsewhere (scene config form, macros) get the same after-effects
- *  - UI: actor sheet header button + live clock chip, directory context menus + dots, SceneConfig fields
+ *  - UI: actor sheet header button, directory context menus + scene dots, SceneConfig fields
  */
 import { MODULE_ID, FLAGS, SETTINGS } from "../constants.mjs";
 import { rebaseActorEffects } from "./effects.mjs";
@@ -309,7 +309,7 @@ function installFlagWatchers(api) {
 }
 
 /* -------------------------------------------- */
-/*  Actor sheets: header button + clock chip    */
+/*  Actor sheets: header button                 */
 /* -------------------------------------------- */
 
 const isActor = doc => doc?.documentName === "Actor";
@@ -337,83 +337,6 @@ export function actorClockReason(api, actor) {
   if (raw && raw !== "") return { key: "Missing", data: {} };
   if (sceneClock) return { key: "FromScene", data: { scene: scene.name } };
   return { key: "Default", data: {} };
-}
-
-function chipVisibleFor(api, actor, clockId) {
-  if (!actor || !actor.isOwner) return false;
-  if (api.store.size < 2) return false;
-  const clock = api.store.get(clockId);
-  if (!clock) return false;
-  return game.user.isGM || !clock.hidden;
-}
-
-/** Fill a chip element for an actor (creates children). Returns false if it should not be shown. */
-function fillChip(api, chip, actor) {
-  const clockId = api.resolver.forActor(actor);
-  if (!chipVisibleFor(api, actor, clockId)) return false;
-  const snap = api.store.snapshot(clockId);
-  if (!snap) return false;
-  chip.dataset.clockId = clockId;
-  chip.dataset.actorUuid = actor.uuid;
-  chip.style.setProperty("--mc-color", snap.color);
-  const dot = document.createElement("span");
-  dot.className = "mc-chip-dot";
-  const name = document.createElement("span");
-  name.className = "mc-chip-name";
-  name.textContent = snap.name;
-  const when = document.createElement("span");
-  when.className = "mc-chip-when";
-  when.textContent = `${snap.shortDate} ${snap.clockShort}`.trim();
-  chip.replaceChildren(dot, name, when);
-  const reason = actorClockReason(api, actor);
-  const tooltip = [
-    fmt("MULTICLOCK.Assign.ChipTooltip", { clock: snap.name, date: snap.date, time: snap.clockShort }),
-    fmt(`MULTICLOCK.Assign.Reason.${reason.key}`, reason.data),
-  ];
-  if (game.user.isGM) tooltip.push(loc("MULTICLOCK.Assign.ChipClickGM"));
-  else if (typeof api.apps.openCalendar === "function") tooltip.push(loc("MULTICLOCK.Assign.ChipClick"));
-  chip.dataset.tooltipHtml = tooltip.map(escapeHtml).join("<br>");
-  chip.setAttribute("aria-label", `${snap.name}: ${snap.date}, ${snap.clockShort}`);
-  return true;
-}
-
-function buildChip(api, actor) {
-  const chip = document.createElement("a");
-  chip.className = "mc-sheet-chip";
-  chip.dataset.tooltipDirection = "DOWN";
-  if (!fillChip(api, chip, actor)) return null;
-  chip.addEventListener("click", event => {
-    event.preventDefault();
-    event.stopPropagation();
-    const current = fromUuidSync(chip.dataset.actorUuid);
-    if (game.user.isGM) openAssign(api, current);
-    else api.apps.openCalendar?.(chip.dataset.clockId);
-  });
-  // Don't start a window drag from the chip
-  chip.addEventListener("pointerdown", event => event.stopPropagation());
-  return chip;
-}
-
-/** Insert (or replace) the chip in a window header element */
-function decorateSheetHeader(api, root, actor) {
-  if (!root || !actor) return;
-  const header = root.querySelector(":scope > .window-header") ?? root.querySelector(".window-header");
-  if (!header) return;
-  header.querySelectorAll(".mc-sheet-chip").forEach(el => el.remove());
-  const chip = buildChip(api, actor);
-  if (!chip) return;
-  const title = header.querySelector(".window-title");
-  if (title) title.after(chip);
-  else header.prepend(chip);
-}
-
-/** Update every chip currently in the DOM (no sheet re-render) */
-function refreshChips(api) {
-  for (const chip of document.querySelectorAll(".mc-sheet-chip[data-actor-uuid]")) {
-    let actor = null;
-    try { actor = fromUuidSync(chip.dataset.actorUuid); } catch { actor = null; }
-    if (!actor || !fillChip(api, chip, actor)) chip.remove();
-  }
 }
 
 function installSheetUi(api) {
@@ -445,30 +368,8 @@ function installSheetUi(api) {
     });
   });
 
-  // Chips
-  Hooks.on("renderActorSheet", (app) => {
-    if (!api.store.ready) return;
-    const el = app.element;
-    const root = el instanceof HTMLElement ? el : el?.[0];
-    decorateSheetHeader(api, root, app.actor ?? app.document);
-  });
-  Hooks.on("renderApplicationV2", (app, element) => {
-    if (!api.store.ready || !isActorSheetV2(app)) return;
-    decorateSheetHeader(api, app.element ?? element, app.document);
-  });
-
-  const refresh = foundry.utils.debounce(() => refreshChips(api), 50);
-  Hooks.on(api.HOOKS.TIME_CHANGED, refresh);
-  Hooks.on(api.HOOKS.CLOCKS_CHANGED, refresh);
-  for (const hook of ["updateActor", "updateScene", "updateToken"]) {
-    Hooks.on(hook, (doc, changes) => { if (touchesModuleFlags(changes)) refresh(); });
-  }
-  Hooks.on("updateSetting", setting => {
-    if (setting?.key === `${MODULE_ID}.${SETTINGS.SCENE_ENFORCE_DEFAULT}`) refresh();
-  });
-
+  // Re-render the actor's open sheets so rebased effect durations show
   Hooks.on(api.HOOKS.ASSIGNMENT_CHANGED, (doc) => {
-    refresh();
     if (!isActor(doc)) return;
     const actors = [doc];
     if (doc.type === "party") actors.push(...Array.from(doc.members ?? []));
@@ -537,17 +438,14 @@ function installDirectories(api) {
     if (Array.isArray(items)) items.push(contextEntry(api, "scenes"));
   });
 
-  const decorateActors = root => decorateDirectory(api, root, game.actors, a => api.resolver.explicitActorClock(a));
   const decorateScenes = root => decorateDirectory(api, root, game.scenes, s => api.resolver.explicitSceneClock(s));
   const asElement = el => (el instanceof HTMLElement ? el : el?.[0]);
 
-  Hooks.on("renderActorDirectory", (app, element) => decorateActors(asElement(element) ?? asElement(app.element)));
   Hooks.on("renderSceneDirectory", (app, element) => decorateScenes(asElement(element) ?? asElement(app.element)));
 
   // Re-decorate in place instead of re-rendering whole directories (clocksChanged also fires on time ticks)
   const redecorate = foundry.utils.debounce(() => {
     if (!game.user.isGM) return;
-    if (ui.actors?.rendered) decorateActors(asElement(ui.actors.element));
     if (ui.scenes?.rendered) decorateScenes(asElement(ui.scenes.element));
   }, 100);
   Hooks.on(api.HOOKS.CLOCKS_CHANGED, redecorate);
